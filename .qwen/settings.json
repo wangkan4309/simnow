@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(qmake *)",
+      "Bash(nmake *)",
+      "Bash(nmake)",
+      "Bash(dir *)",
+      "Bash(findstr *)",
+      "Bash(copy *)",
+      "Bash(del *)",
+      "Bash(chcp)",
+      "Bash(file *)",
+      "Bash(type *)",
+      "Bash(powershell *)",
+      "Bash(cscript *)",
+      "Bash(python *)"
+    ]
+  },
+  "$version": 3
+}

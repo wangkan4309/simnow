@@ -1,0 +1,17 @@
+ // 注意改地址，我这里写绝对地址， 方便一点。 
+    char filePath[100] = { "D:\CTP\ModityWriteDown\ModityWriteDown" };
+
+    strcpy_s(filePath, "./TickData/");
+    strcat_s(filePath, pDepthMarketData->InstrumentID);
+    strcat_s(filePath, "_");
+    strcat_s(filePath, pDepthMarketData->TradingDay);
+    strcat_s(filePath, ".txt");
+
+    //检查文件是否存在，是否需要新建文本文件
+    ifstream inf;
+    ofstream ouf;
+    inf.open(filePath, ios::out);
+    ofstream o_file(filePath, ios::app);
+    o_file << pDepthMarketData->InstrumentID << "\t" << pDepthMarketData->UpdateTime << "\t" << pDepthMarketData->LastPrice << "\t" << pDepthMarketData->BidPrice1 << "\t" << pDepthMarketData->BidVolume1 << "\t" << pDepthMarketData->AskPrice1 << "\t" << pDepthMarketData->AskVolume1 << "\t" << pDepthMarketData->Volume << endl;
+
+    o_file.close();

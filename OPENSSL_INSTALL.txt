@@ -1,0 +1,88 @@
+# OpenSSL 安装说明
+
+## 问题说明
+程序发送邮件时需要 SSL/TLS 支持。错误 "Qt SSL not supported at runtime" 表示系统缺少 OpenSSL 库。
+
+## 解决步骤
+
+### 1. 确定需要的 OpenSSL 版本
+
+**Qt 5.x 用户：**
+- 需要 OpenSSL 1.1.1 版本
+
+**Qt 6.x 用户：**
+- 需要 OpenSSL 3.x 版本
+
+### 2. 下载 OpenSSL
+
+访问以下任一网站下载：
+
+**官方推荐：**
+- https://slproweb.com/products/Win32OpenSSL.html
+- 选择 "Win64 OpenSSL v1.1.1" 或 "Win64 OpenSSL v3.x"
+
+**GitHub 镜像：**
+- https://github.com/openssl/openssl/releases
+
+### 3. 安装或复制 DLL
+
+**方法 A - 完整安装（推荐）：**
+1. 运行下载的安装程序
+2. 安装到默认路径 `C:\Program Files\OpenSSL-Win64`
+3. 将以下 DLL 复制到程序目录：
+   - `C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll`
+   - `C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll`
+
+**方法 B - 轻量版（仅 DLL）：**
+1. 下载 "Win64 OpenSSL Light" 版本
+2. 安装后复制 DLL 到以下任一位置：
+   - 程序输出目录：`d:\EthanCTP\公司测试工作\CTPBreak202602M38qwentemp\x64\Debug\`
+   - 或系统目录：`C:\Windows\System32\`
+
+### 4. 验证安装
+
+运行程序后，查看日志输出：
+```
+[SYSTEM] SSL Status: supports=true, build=OpenSSL 1.1.1, runtime=OpenSSL 1.1.1
+```
+
+如果显示 `supports=false`，请检查：
+- DLL 文件是否存在于程序目录
+- DLL 版本是否与 Qt 版本匹配
+- 是否需要重启程序
+
+## 需要的 DLL 文件名
+
+**OpenSSL 1.1.x：**
+- `libssl-1_1-x64.dll`
+- `libcrypto-1_1-x64.dll`
+
+**OpenSSL 3.x：**
+- `libssl-3-x64.dll`
+- `libcrypto-3-x64.dll`
+
+## 常见问题
+
+### Q: 复制 DLL 后仍然报错
+A: 可能需要安装 Visual C++ Redistributable：
+- 下载：https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+### Q: 程序目录在哪里？
+A: 对于 Debug 版本：
+`d:\EthanCTP\公司测试工作\CTPBreak202602M38qwentemp\x64\Debug\Myctp.exe`
+
+### Q: 如何知道我的 Qt 版本？
+A: 在程序中查看日志，或运行 `qmake --version`
+
+## 临时解决方案
+
+如果无法安装 OpenSSL，可以：
+1. 使用非 SSL 端口（端口 25），但安全性较低
+2. 使用其他邮件发送方式（如系统邮件客户端）
+
+## 联系支持
+
+如果问题仍未解决，请提供以下信息：
+- Qt 版本
+- Windows 版本
+- 完整的错误日志
