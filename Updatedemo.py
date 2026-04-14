@@ -24,10 +24,10 @@ def update_hs300_data(Inputdate):
     return True
 # 发送邮件的函数
 def send_email(title: str, content: str):
-    sender_ = 'wangkan4309@163.com'
+    sender_ = '15525171170@163.com'
     receiver = [
 
-        '690773540@qq.com'
+        '3138404588@qq.com'
 
     ]
 
@@ -38,7 +38,7 @@ def send_email(title: str, content: str):
     msg.attach(MIMEText(content, 'plain', 'utf-8'))
 
     host_server = 'smtp.163.com'
-    pwd = 'EKibKM3nvZTH9Aui'  # 请确保这是正确的授权码
+    pwd = 'JDb4F9An9qQDV5DV'  # 请确保这是正确的授权�?
 
     try:
         smtp = SMTP_SSL(host_server)
@@ -50,7 +50,7 @@ def send_email(title: str, content: str):
         logger.error(f'邮件发送失败！错误信息：{e}')
 
 
-# 连接mongodb数据库
+# 连接mongodb数据�?
 
 if __name__ == '__main__':
     # 读取Excel文件
@@ -60,7 +60,7 @@ if __name__ == '__main__':
     df = pd.read_csv('D:\\wuzhi_python\\update_HS300_daily\\trade_dates_all.csv')
     # 确保trade_date列是日期格式
     df['trade_date'] = pd.to_datetime(df['trade_date'])
-    # 获取今天的日期
+    # 获取今天的日�?
     today = datetime.now().date()
     today_str = today.isoformat()
     # 判断今天是否是交易日
@@ -73,7 +73,7 @@ if __name__ == '__main__':
   
 
     if is_trade_day:
-        # 获取今天的日期
+        # 获取今天的日�?
         today = datetime.now().date()
         today_str = today.strftime('%Y/%m/%d')
         print(f"今日交易日期: {today_str}")
@@ -81,11 +81,11 @@ if __name__ == '__main__':
         # 执行数据更新
         result = update_hs300_data(today_str)
         
-        # 根据更新结果发送邮件
+        # 根据更新结果发送邮�?
         if result is not None:
-            send_email('沪深300指数日K线数据更新成功', f'沪深300指数日K线数据更新成功，日期为{today_str}')
+            send_email('沪深300指数日K线数据更新成�?', f'沪深300指数日K线数据更新成功，日期为{today_str}')
         else:
-            send_email('沪深300指数日K线数据更新失败', f'沪深300指数日K线数据更新失败，日期为{today_str}')
+            send_email('沪深300指数日K线数据更新失�?', f'沪深300指数日K线数据更新失败，日期为{today_str}')
             logger.error(f"沪深300指数日K线数据更新失败，日期为{today_str}")
 
 
@@ -96,4 +96,4 @@ if __name__ == '__main__':
 
 
     else:
-        logger.info("今天不是交易日")
+        logger.info("今天不是交易�?")

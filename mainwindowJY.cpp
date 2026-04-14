@@ -8,7 +8,7 @@
 #include "MdSpi.h"
 #include<qsqlquery.h>
 #include<QTimer>
-
+#include "env.h"
 //定义全局时间
 
 
@@ -370,7 +370,7 @@ MainWindow::MainWindow(QWidget *parent) :
     g_pMdUserApi->RegisterSpi(pMdUserSpi);
     // 注册事件类
 
-  g_pMdUserApi->RegisterFront((char*)"tcp://27.115.57.92:51213");		// 设置行情前置地址
+  g_pMdUserApi->RegisterFront((char*)env.get("CTP_Market_Url"));		// 设置行情前置地址
   // g_pMdUserApi->RegisterFront((char*)"tcp://180.168.146.187:10212");
  // g_pMdUserApi->RegisterFront((char*)"tcp://180.168.146.187:10131");		// 设置行情前置地址
     
@@ -380,7 +380,7 @@ MainWindow::MainWindow(QWidget *parent) :
     pUserApi = CThostFtdcTraderApi::CreateFtdcTraderApi();
     ptdUserSpi = new  CTraderSpi();
     pUserApi->RegisterSpi(ptdUserSpi);
-   pUserApi->RegisterFront((char*)"tcp://27.115.57.92:51205"); 
+   pUserApi->RegisterFront((char*)env.get("CTP_Trade_Url")); 
    // pUserApi->RegisterFront((char*)"tcp://180.168.146.187:10202"); 
  //pUserApi->RegisterFront((char*)"tcp://180.168.146.187:10130");
     pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
@@ -5694,8 +5694,8 @@ void MainWindow::on_pushButton_7_clicked()
 {
      CThostFtdcQryOrderField req = {0};
      memset(&req, 0, sizeof(req));
-     strcpy(req.BrokerID, "4050");
-     strcpy(req.InvestorID, "28880679");
+     strcpy(req.BrokerID, env.get("BrokerID"));
+     strcpy(req.InvestorID, env.get("CTP_Account"));
      int showPushButton_7N = pUserApi->ReqQryOrder(&req,++iRequestID);
  }
 //
@@ -5708,7 +5708,7 @@ void MainWindow::on_pushButton_7_clicked()
 //        for (int i = 0; i < rowNumber; i++) {
 //        QString wth = ui->tableWT_2->item(i, 7)->text();
 //        QString jys = ui->tableWT_2->item(i, 8)->text();
-//        QString brokerid = "4050";
+//        QString brokerid = env.get("BrokerID");
 //        ptdUserSpi->ReqOrderAction(brokerid,wth,jys);
 //      
 //        }
@@ -5725,8 +5725,8 @@ void MainWindow::on_pushButton_11_clicked()
 
   CThostFtdcQryOrderField req = { 0 };
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID, "4050");
-    strcpy(req.InvestorID, "28880679");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.InvestorID, env.get("CTP_Account"));
   int showPushButton_7N = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
     ui->lineEdit_111->setText(QString::asprintf("%d", showPushButton_7N));
@@ -5777,7 +5777,7 @@ void MainWindow::on_pushButton_11_clicked()
 
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -5911,8 +5911,8 @@ void MainWindow::on_pushButton_11_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -5994,8 +5994,8 @@ void MainWindow::on_pushButton_12_clicked()
 
     CThostFtdcQryOrderField req = { 0 };
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID, "4050");
-    strcpy(req.InvestorID, "28880679");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.InvestorID, env.get("CTP_Account"));
     int showPushButton_7N = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
     ui->lineEdit_111->setText(QString::asprintf("%d", showPushButton_7N));
@@ -6049,7 +6049,7 @@ void MainWindow::on_pushButton_12_clicked()
 
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -6185,8 +6185,8 @@ void MainWindow::on_pushButton_12_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -6288,8 +6288,8 @@ void MainWindow::on_pushButton_13_clicked()
 
     //CThostFtdcInputOrderField ord;
     //memset(&ord, 0, sizeof(ord));
-    //strcpy_s(ord.BrokerID, "4050");
-    //strcpy_s(ord.InvestorID, "28880679");
+    //strcpy_s(ord.BrokerID, env.get("BrokerID"));
+    //strcpy_s(ord.InvestorID, env.get("CTP_Account"));
     //strcpy_s(ord.ExchangeID, "SHFE");
 
     //strcpy_s(ord.InstrumentID, dm.toStdString().data());
@@ -6409,7 +6409,7 @@ void MainWindow::on_pushButton_14_clicked()
 
                    QString wth = ui->tableWT_2->item(i, 7)->text();
                    QString jys = ui->tableWT_2->item(i, 8)->text();
-                   QString brokerid = "4050";
+                   QString brokerid = env.get("BrokerID");
                      ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                      QString buysell =  ui->tableWT_2->item(i, 2)->text();
@@ -6545,8 +6545,8 @@ void MainWindow::on_pushButton_14_clicked()
 
                      CThostFtdcInputOrderField ord;
                      memset(&ord, 0, sizeof(ord));
-                     strcpy_s(ord.BrokerID, "4050");
-                     strcpy_s(ord.InvestorID, "28880679");
+                     strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                     strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                      strcpy_s(ord.ExchangeID, "SHFE");
 
                      strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -6779,7 +6779,7 @@ void MainWindow::ct()
     int i = ui->tableWT_3->currentIndex().row();
     QString wth = ui->tableWT_3->item(i,7)->text();
     QString jys = ui->tableWT_3->item(i,8)->text();
-    QString brokerid = "4050";
+    QString brokerid = env.get("BrokerID");
 
     qDebug()<<wth;
     qDebug()<<jys;
@@ -6798,7 +6798,7 @@ void MainWindow::cdbu()
 
     QString wth = ui->tableWT_3->item(i, 7)->text();
     QString jys = ui->tableWT_3->item(i, 8)->text();
-    QString brokerid = "4050";
+    QString brokerid = env.get("BrokerID");
 
  
     if (wth == "")return;
@@ -6942,8 +6942,8 @@ void MainWindow::cdbu()
 
     CThostFtdcInputOrderField ord;
     memset(&ord, 0, sizeof(ord));
-    strcpy_s(ord.BrokerID, "4050");
-    strcpy_s(ord.InvestorID, "28880679");
+    strcpy_s(ord.BrokerID, env.get("BrokerID"));
+    strcpy_s(ord.InvestorID, env.get("CTP_Account"));
     strcpy_s(ord.ExchangeID, "SHFE");
 
     strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -7026,9 +7026,9 @@ void MainWindow::on_pushButton_4_clicked()
 {
     CThostFtdcReqUserLoginField req ;
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID,"4050");
-    strcpy(req.UserID,"28880679");
-    strcpy(req.Password,"wangkan430103");
+    strcpy(req.BrokerID,env.get("BrokerID"));
+    strcpy(req.UserID,env.get("CTP_Account"));
+    strcpy(req.Password,env.get("CTP_Password"));
     int iResult = pUserApi->ReqUserLogin(&req, ++iRequestID);
 
     if (iResult == -1)
@@ -7461,8 +7461,8 @@ void MainWindow::on_pushButton_29_clicked()
 
     CThostFtdcQryOrderField req = { 0 };
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID, "4050");
-    strcpy(req.InvestorID, "28880679");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.InvestorID, env.get("CTP_Account"));
     int showPushButton_7N = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
    
@@ -7510,7 +7510,7 @@ void MainWindow::on_pushButton_29_clicked()
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
 
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -7641,8 +7641,8 @@ void MainWindow::on_pushButton_29_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -7727,7 +7727,7 @@ void MainWindow::on_pushButton_29_clicked()
 
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -7863,8 +7863,8 @@ void MainWindow::on_pushButton_29_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -7954,8 +7954,8 @@ void MainWindow::on_pushButton_31_clicked()
 
     CThostFtdcQryOrderField req = { 0 };
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID, "4050");
-    strcpy(req.InvestorID, "28880679");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.InvestorID, env.get("CTP_Account"));
     int showPushButton_7N = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
     ui->lineEdit_111->setText(QString::asprintf("%d", showPushButton_7N));
@@ -8006,7 +8006,7 @@ void MainWindow::on_pushButton_31_clicked()
 
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -8148,8 +8148,8 @@ void MainWindow::on_pushButton_31_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -8227,8 +8227,8 @@ void MainWindow::on_pushButton_31_clicked()
 
   //  CThostFtdcQryOrderField req = { 0 };
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID, "4050");
-    strcpy(req.InvestorID, "28880679");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.InvestorID, env.get("CTP_Account"));
    int showPushButton_7N2 = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
     ui->lineEdit_111->setText(QString::asprintf("%d", showPushButton_7N2));
@@ -8279,7 +8279,7 @@ void MainWindow::on_pushButton_31_clicked()
 
                 QString wth = ui->tableWT_3->item(i, 7)->text();
                 QString jys = ui->tableWT_3->item(i, 8)->text();
-                QString brokerid = "4050";
+                QString brokerid = env.get("BrokerID");
                 ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
                 QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -8418,8 +8418,8 @@ void MainWindow::on_pushButton_31_clicked()
 
                 CThostFtdcInputOrderField ord;
                 memset(&ord, 0, sizeof(ord));
-                strcpy_s(ord.BrokerID, "4050");
-                strcpy_s(ord.InvestorID, "28880679");
+                strcpy_s(ord.BrokerID, env.get("BrokerID"));
+                strcpy_s(ord.InvestorID, env.get("CTP_Account"));
                 strcpy_s(ord.ExchangeID, "SHFE");
 
                 strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());
@@ -8498,8 +8498,8 @@ void MainWindow::on_pushButton_31_clicked()
 
     ////  CThostFtdcQryOrderField req = { 0 };
     //memset(&req, 0, sizeof(req));
-    //strcpy(req.BrokerID, "4050");
-    //strcpy(req.InvestorID, "28880679");
+    //strcpy(req.BrokerID, env.get("BrokerID"));
+    //strcpy(req.InvestorID, env.get("CTP_Account"));
     //int showPushButton_7N3 = pUserApi->ReqQryOrder(&req, ++iRequestID);
 
     //ui->lineEdit_111->setText(QString::asprintf("%d", showPushButton_7N3));
@@ -8550,7 +8550,7 @@ void MainWindow::on_pushButton_31_clicked()
 
     //            QString wth = ui->tableWT_3->item(i, 7)->text();
     //            QString jys = ui->tableWT_3->item(i, 8)->text();
-    //            QString brokerid = "4050";
+    //            QString brokerid = env.get("BrokerID");
     //            ptdUserSpi->ReqOrderAction(brokerid, wth, jys);
 
     //            QString buysell = ui->tableWT_3->item(i, 2)->text();
@@ -8690,8 +8690,8 @@ void MainWindow::on_pushButton_31_clicked()
 
     //            CThostFtdcInputOrderField ord;
     //            memset(&ord, 0, sizeof(ord));
-    //            strcpy_s(ord.BrokerID, "4050");
-    //            strcpy_s(ord.InvestorID, "28880679");
+    //            strcpy_s(ord.BrokerID, env.get("BrokerID"));
+    //            strcpy_s(ord.InvestorID, env.get("CTP_Account"));
     //            strcpy_s(ord.ExchangeID, "SHFE");
 
     //            strcpy_s(ord.InstrumentID, dmSecond.toStdString().data());

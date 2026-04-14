@@ -55,6 +55,12 @@
     <ClCompile Include="QtClassWK.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="trade_logger.cpp">
+      <Filter>Form Files\Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="smtp_ssl_sender.cpp">
+      <Filter>Form Files\Generated Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="mainwindow.h">
@@ -84,6 +90,6 @@
     </QtUic>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\..\..\江岳基金Logo等\backgroundimage.jpg" />
+    <Image Include="..\..\..\..\..\姹熷渤鍩洪噾Logo绛塡backgroundimage.jpg" />
   </ItemGroup>
 </Project>

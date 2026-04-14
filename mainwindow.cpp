@@ -11,7 +11,7 @@
 #include<QTimer>
 #include<QDateTime>
 #include <thread>
-// »­kÏß²¹³äµÄÍ·ÎÄ¼þ
+// ï¿½ï¿½kï¿½ß²ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ä¼ï¿½
 #include <iostream>
 #include <sstream>
 #include <vector>
@@ -23,24 +23,25 @@
 #include <algorithm>
 #include <ctime>
 #include <unordered_set>
-#include <unordered_map> // ÒýÈë unordered_map ×öMACDÊ±¼äÅÅÐòÊ±ºò
+#include <unordered_map> // ï¿½ï¿½ï¿½ï¿½ unordered_map ï¿½ï¿½MACDÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 #include <limits>
 #include <cmath>
+#include "env.h"
 
 
-// ½ûÓÃ Visual Studio µÄ°²È«¾¯¸æ C4996
+// ï¿½ï¿½ï¿½ï¿½ Visual Studio ï¿½Ä°ï¿½È«ï¿½ï¿½ï¿½ï¿½ C4996
 #define _CRT_SECURE_NO_WARNINGS
 
 
-//¶¨ÒåÈ«¾Ö±äÁ¿²¿·Ö
+//ï¿½ï¿½ï¿½ï¿½È«ï¿½Ö±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 int TimeNum;
-//¶¨ÒåÈ«¾ÖÊ±¼ä
-bool TimeBar; //¿ØÖÆ½»Ò×Ê±¼ä
-bool TimeBar2; // ¿ØÖÆµ½ÁËÔ¼¶¨Ê±¼äµã»÷µÇÂ¼
+//ï¿½ï¿½ï¿½ï¿½È«ï¿½ï¿½Ê±ï¿½ï¿½
+bool TimeBar; //ï¿½ï¿½ï¿½Æ½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
+bool TimeBar2; // ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½Ô¼ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¼
 
 
-// ÐÐÇéÆô¶¯Ö¸Õë
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
 CThostFtdcMdApi* g_pMdUserApi = nullptr;
 CThostFtdcTraderApi* pUserApi = nullptr;
 
@@ -76,15 +77,15 @@ void MainWindow::trySendEmailAlert(const QString& title, const QString& content)
 	QString pass = QString::fromLocal8Bit(qgetenv("CTP_ALERT_MAIL_PASS"));
 	QString to = QString::fromLocal8Bit(qgetenv("CTP_ALERT_MAIL_TO"));
 	QString smtp = QString::fromLocal8Bit(qgetenv("CTP_ALERT_MAIL_SMTP"));
-	// ±¾µØÁªµ÷Ä¬ÈÏÖµ£ºÎ´ÅäÖÃ»·¾³±äÁ¿Ê±£¬»ØÍËµ½¹Ì¶¨ÓÊÏä²ÎÊý
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½Öµï¿½ï¿½Î´ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½Ì¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	if (from.isEmpty()) {
-		from = QStringLiteral("wangkan4309@163.com");
+		from = QStringLiteral("15525171170@163.com");
 	}
 	if (pass.isEmpty()) {
 		pass = QStringLiteral("EKibKM3nvZTH9Aui");
 	}
 	if (to.isEmpty()) {
-		to = QStringLiteral("690773540@qq.com");
+		to = QStringLiteral("3138404588@qq.com");
 	}
 	if (smtp.isEmpty()) {
 		smtp = QStringLiteral("smtp.163.com");
@@ -94,7 +95,7 @@ void MainWindow::trySendEmailAlert(const QString& title, const QString& content)
 	const int smtpPort = (portOk && port > 0) ? port : 465;
 	TradeLogger::instance().logMonitor(QStringLiteral("Email send start: host=%1 port=%2 from=%3 to=%4")
 		.arg(smtp, QString::number(smtpPort), from, to));
-	// QSslSocket SMTP_SSL£¨Ä¬ÈÏ 465£©£¬Óë Python smtplib.SMTP_SSL + login + sendmail µÈÐ§£»ºóÌ¨Ïß³Ì·¢ËÍÒÔÃâ×èÈû½çÃæ
+	// QSslSocket SMTP_SSLï¿½ï¿½Ä¬ï¿½ï¿½ 465ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Python smtplib.SMTP_SSL + login + sendmail ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½Ì¨ï¿½ß³Ì·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	std::thread([smtp, smtpPort, from, pass, to, title, content]() {
 		QString err;
 		const bool ok = SmtpSslSender::sendMail(smtp, smtpPort, from, pass, from, to, title, content, &err);
@@ -127,22 +128,22 @@ MainWindow::MainWindow(QWidget* parent) :
 {
 	ui->setupUi(this);
 	
-		//........ÐÐÇé±í.............//
+		//........ï¿½ï¿½ï¿½ï¿½ï¿½.............//
 	ui->tableHQ_2->setColumnCount(9);
 
 
 	QStringList headerHQ;
-	headerHQ.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerHQ.append(QString::fromLocal8Bit("¸üÐÂÊ±¼ä"));
-	headerHQ.append(QString::fromLocal8Bit("×îÐÂ¼Û"));
-	headerHQ.append(QString::fromLocal8Bit("ÂòÒ»¼Û"));
-	headerHQ.append(QString::fromLocal8Bit("ÂòÒ»Á¿"));
-	headerHQ.append(QString::fromLocal8Bit("ÂôÒ»¼Û"));
-	headerHQ.append(QString::fromLocal8Bit("ÂôÒ»Á¿"));
-	headerHQ.append(QString::fromLocal8Bit("ÕÇ·ù"));
-	headerHQ.append(QString::fromLocal8Bit("³É½»Á¿"));
-	// headerHQ.append(QString::fromLocal8Bit("ÕÇÍ£¼Û"));
-	 //headerHQ.append(QString::fromLocal8Bit("µøÍ£¼Û"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½Â¼ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Ò»ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Ò»ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Ò»ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Ò»ï¿½ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½Ç·ï¿½"));
+	headerHQ.append(QString::fromLocal8Bit("ï¿½É½ï¿½ï¿½ï¿½"));
+	// headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Í£ï¿½ï¿½"));
+	 //headerHQ.append(QString::fromLocal8Bit("ï¿½ï¿½Í£ï¿½ï¿½"));
 
 	ui->tableHQ_2->setHorizontalHeaderLabels(headerHQ);
 	ui->tableHQ_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -150,51 +151,51 @@ MainWindow::MainWindow(QWidget* parent) :
 	ui->tableHQ_2->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
 
-	// ²¨¶¯ÂÊ±í
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½
 
 	QStringList headerVol;
-	headerVol.append(QString::fromLocal8Bit("T-3ÈÕ"));
-	headerVol.append(QString::fromLocal8Bit("T-2ÈÕ"));
-	headerVol.append(QString::fromLocal8Bit("T-1ÈÕ"));
-	headerVol.append(QString::fromLocal8Bit("TÈÕ"));
-	headerVol.append(QString::fromLocal8Bit("Ç°ÈýÈÕ²¨¶¯ÂÊ"));
-	headerVol.append(QString::fromLocal8Bit("²¨¶¯ÂÊ±ÈÂÊ"));
-	headerVol.append(QString::fromLocal8Bit("²¨¶¯ÂÊÖµ"));
+	headerVol.append(QString::fromLocal8Bit("T-3ï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("T-2ï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("T-1ï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("Tï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("Ç°ï¿½ï¿½ï¿½Õ²ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½"));
+	headerVol.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ"));
 
 
 
-	//........Î¯ÍÐ±í.............//
+	//........Î¯ï¿½Ð±ï¿½.............//
 	ui->tableWT_2->setColumnCount(9);
 
 	QStringList headerWT_2;
-	headerWT_2.append(QString::fromLocal8Bit("Î¯ÍÐÊ±¼ä"));
-	headerWT_2.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerWT_2.append(QString::fromLocal8Bit("ÂòÂô"));
-	headerWT_2.append(QString::fromLocal8Bit("¿ªÆ½"));
-	headerWT_2.append(QString::fromLocal8Bit("ÊýÁ¿"));
-	headerWT_2.append(QString::fromLocal8Bit("¼Û¸ñ"));
+	headerWT_2.append(QString::fromLocal8Bit("Î¯ï¿½ï¿½Ê±ï¿½ï¿½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½ï¿½Æ½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½Û¸ï¿½"));
 	headerWT_2.append(QString::fromLocal8Bit("×´Ì¬"));
-	headerWT_2.append(QString::fromLocal8Bit("Î¯ÍÐºÅ"));
-	headerWT_2.append(QString::fromLocal8Bit("½»Ò×Ëù"));
+	headerWT_2.append(QString::fromLocal8Bit("Î¯ï¿½Ðºï¿½"));
+	headerWT_2.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
 
 	ui->tableWT_2->setHorizontalHeaderLabels(headerWT_2);
 	ui->tableWT_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 	ui->tableWT_2->setSelectionBehavior(QAbstractItemView::SelectRows);
 	ui->tableWT_2->setEditTriggers(QAbstractItemView::NoEditTriggers);
 	
-	//........³É½»±í.............//
+	//........ï¿½É½ï¿½ï¿½ï¿½.............//
 	ui->tableCJ_2->setColumnCount(8);
 
 
 	QStringList headerCJ;
-	headerCJ.append(QString::fromLocal8Bit("³É½»Ê±¼ä"));
-	headerCJ.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerCJ.append(QString::fromLocal8Bit("ÂòÂô"));
-	headerCJ.append(QString::fromLocal8Bit("¿ªÆ½"));
-	headerCJ.append(QString::fromLocal8Bit("ÊýÁ¿"));
-	headerCJ.append(QString::fromLocal8Bit("¼Û¸ñ"));
-	headerCJ.append(QString::fromLocal8Bit("Î¯ÍÐºÅ"));
-	headerCJ.append(QString::fromLocal8Bit("½»Ò×Ëù"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½É½ï¿½Ê±ï¿½ï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½ï¿½Æ½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½Û¸ï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("Î¯ï¿½Ðºï¿½"));
+	headerCJ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
 
 
 	ui->tableCJ_2->setHorizontalHeaderLabels(headerCJ);
@@ -202,16 +203,16 @@ MainWindow::MainWindow(QWidget* parent) :
 	ui->tableCJ_2->setSelectionBehavior(QAbstractItemView::SelectRows);
 	ui->tableCJ_2->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
-	//........³Ö²Ö±í.............//
+	//........ï¿½Ö²Ö±ï¿½.............//
 	ui->tableCC_2->setColumnCount(4);
 
 
 	QStringList headerCC;
 
-	headerCC.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerCC.append(QString::fromLocal8Bit("³Ö²ÖÀàÐÍ"));
-	headerCC.append(QString::fromLocal8Bit("³Ö²ÖÊýÁ¿"));
-	headerCC.append(QString::fromLocal8Bit("³Ö²Ö³É±¾"));
+	headerCC.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerCC.append(QString::fromLocal8Bit("ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerCC.append(QString::fromLocal8Bit("ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerCC.append(QString::fromLocal8Bit("ï¿½Ö²Ö³É±ï¿½"));
 
 	ui->tableCC_2->setHorizontalHeaderLabels(headerCC);
 	ui->tableCC_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -219,29 +220,29 @@ MainWindow::MainWindow(QWidget* parent) :
 	ui->tableCC_2->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
 
-	//........×Ê½ð±í.............//
+	//........ï¿½Ê½ï¿½ï¿½.............//
 	ui->tableZJ_2->setColumnCount(5);
 
 	QStringList headerZJ;
-	headerZJ.append(QString::fromLocal8Bit("ÕËºÅ"));
-	headerZJ.append(QString::fromLocal8Bit("×ÜÈ¨Òæ"));
-	headerZJ.append(QString::fromLocal8Bit("Õ¼ÓÃ±£Ö¤½ð"));
-	headerZJ.append(QString::fromLocal8Bit("¿ÉÓÃ×Ê½ð"));
-	headerZJ.append(QString::fromLocal8Bit("·çÏÕ¶È"));
+	headerZJ.append(QString::fromLocal8Bit("ï¿½Ëºï¿½"));
+	headerZJ.append(QString::fromLocal8Bit("ï¿½ï¿½È¨ï¿½ï¿½"));
+	headerZJ.append(QString::fromLocal8Bit("Õ¼ï¿½Ã±ï¿½Ö¤ï¿½ï¿½"));
+	headerZJ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Ê½ï¿½"));
+	headerZJ.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½Õ¶ï¿½"));
 
 	ui->tableZJ_2->setHorizontalHeaderLabels(headerZJ);
 	ui->tableZJ_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 	ui->tableZJ_2->setSelectionBehavior(QAbstractItemView::SelectRows);
 	ui->tableZJ_2->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
-	//........ºÏÔ¼±í.............//
+	//........ï¿½ï¿½Ô¼ï¿½ï¿½.............//
 	ui->tableHY->setColumnCount(4);
 
 	QStringList headerHY;
-	headerHY.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerHY.append(QString::fromLocal8Bit("ºÏÔ¼Ãû³Æ"));
-	headerHY.append(QString::fromLocal8Bit("ºÏÔ¼³ËÊý"));
-	headerHY.append(QString::fromLocal8Bit("ºÏÔ¼µãÊý"));
+	headerHY.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerHY.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerHY.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerHY.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
 
 	ui->tableHY->setHorizontalHeaderLabels(headerHY);
 	ui->tableHY->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -252,13 +253,13 @@ MainWindow::MainWindow(QWidget* parent) :
 
 
 	QStringList headerHC;
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥Ê±¼ä"));
-	headerHC.append(QString::fromLocal8Bit("ÏÔÊ¾ÐÅÏ¢"));
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥ÏÖ¼Û"));
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥´úÂë"));
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥ÐÅºÅ"));
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥ÊÖÊý"));
-	headerHC.append(QString::fromLocal8Bit("·¢µ¥Î¯ÍÐ¼Û"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½Ê¾ï¿½ï¿½Ï¢"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Ö¼ï¿½"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerHC.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½Î¯ï¿½Ð¼ï¿½"));
 
 
 	////////////////////////
@@ -266,62 +267,64 @@ MainWindow::MainWindow(QWidget* parent) :
 
 	QStringList headerWT_3;
 
-	headerWT_3.append(QString::fromLocal8Bit("Î¯ÍÐÊ±¼ä"));
-	headerWT_3.append(QString::fromLocal8Bit("ºÏÔ¼´úÂë"));
-	headerWT_3.append(QString::fromLocal8Bit("ÂòÂô"));
-	headerWT_3.append(QString::fromLocal8Bit("¿ªÆ½"));
-	headerWT_3.append(QString::fromLocal8Bit("ÊýÁ¿"));
-	headerWT_3.append(QString::fromLocal8Bit("¼Û¸ñ"));
+	headerWT_3.append(QString::fromLocal8Bit("Î¯ï¿½ï¿½Ê±ï¿½ï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½ï¿½Æ½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½Û¸ï¿½"));
 	headerWT_3.append(QString::fromLocal8Bit("×´Ì¬"));
-	headerWT_3.append(QString::fromLocal8Bit("Î¯ÍÐºÅ"));
-	headerWT_3.append(QString::fromLocal8Bit("½»Ò×Ëù"));
-	headerWT_3.append(QString::fromLocal8Bit("Ê£ÓàÊýÁ¿"));
+	headerWT_3.append(QString::fromLocal8Bit("Î¯ï¿½Ðºï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_3.append(QString::fromLocal8Bit("Ê£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
 
 
 	/////////////////////////////////////////////////////////////////////
-	 //........Î¯ÍÐ±í4 -¼à¿Ø³·µ¥ÔÙ·¢µ¥.............//
+	 //........Î¯ï¿½Ð±ï¿½4 -ï¿½ï¿½Ø³ï¿½ï¿½ï¿½ï¿½Ù·ï¿½ï¿½ï¿½.............//
 
 	QStringList headerWT_4;
-	headerWT_4.append(QString::fromLocal8Bit("Î¯ÍÐ´úÂë"));
-	headerWT_4.append(QString::fromLocal8Bit("Î¯ÍÐ·½Ïò"));
-	headerWT_4.append(QString::fromLocal8Bit("ÏÂµ¥ÊÖÊý"));
-	headerWT_4.append(QString::fromLocal8Bit("Ô­ÏÂµ¥¼Û¸ñ"));
-	headerWT_4.append(QString::fromLocal8Bit("×îÐ¡µ¥Î»"));
-	headerWT_4.append(QString::fromLocal8Bit("ÐÂÏÂµ¥¼Û¸ñ"));
+	headerWT_4.append(QString::fromLocal8Bit("Î¯ï¿½Ð´ï¿½ï¿½ï¿½"));
+	headerWT_4.append(QString::fromLocal8Bit("Î¯ï¿½Ð·ï¿½ï¿½ï¿½"));
+	headerWT_4.append(QString::fromLocal8Bit("ï¿½Âµï¿½ï¿½ï¿½ï¿½ï¿½"));
+	headerWT_4.append(QString::fromLocal8Bit("Ô­ï¿½Âµï¿½ï¿½Û¸ï¿½"));
+	headerWT_4.append(QString::fromLocal8Bit("ï¿½ï¿½Ð¡ï¿½ï¿½Î»"));
+	headerWT_4.append(QString::fromLocal8Bit("ï¿½ï¿½ï¿½Âµï¿½ï¿½Û¸ï¿½"));
 
 
 
 
 	////////////////////////
-	g_pMdUserApi = CThostFtdcMdApi::CreateFtdcMdApi();						// ´´½¨ÐÐÇéÊµÀý
-	MdSpi* pMdUserSpi = new MdSpi();								// ´´½¨ÐÐÇé»Øµ÷ÊµÀý
+	g_pMdUserApi = CThostFtdcMdApi::CreateFtdcMdApi();						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½
+	MdSpi* pMdUserSpi = new MdSpi();								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Øµï¿½Êµï¿½ï¿½
 	g_pMdUserApi->RegisterSpi(pMdUserSpi);
-	// ×¢²áÊÂ¼þÀà
+	// ×¢ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½
 	//g_pMdUserApi->RegisterFront((char*)"tcp://220.248.84.86:21213");	
-//	g_pMdUserApi->RegisterFront((char*)"tcp://223.166.183.94:21313");  //ÐËÒµÆÚ»õÁªÍ¨
- //   g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21313");  //ÐËÒµÆÚ»õµçÐÅ
-//	g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21413");  //ÐËÒµÆÚ»õÉú²ú
+//	g_pMdUserApi->RegisterFront((char*)"tcp://223.166.183.94:21313");  //ï¿½ï¿½Òµï¿½Ú»ï¿½ï¿½ï¿½Í¨
+ //   g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21313");  //ï¿½ï¿½Òµï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½
+//	g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21413");  //ï¿½ï¿½Òµï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½
 	//g_pMdUserApi->RegisterFront((char*)"tcp://223.166.183.94:21405");
-	//g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21413");  //ÐËÒµÆÚ»õµçÐÅÉú²ú
+	//g_pMdUserApi->RegisterFront((char*)"tcp://114.94.59.94:21413");  //ï¿½ï¿½Òµï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-	//g_pMdUserApi->RegisterFront((char*)"tcp://101.230.79.235:33213"); //ºêÔ¶ÆÚ»õ²âÊÔ
+	//g_pMdUserApi->RegisterFront((char*)"tcp://101.230.79.235:33213"); //ï¿½ï¿½Ô¶ï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½
 
-	g_pMdUserApi->RegisterFront((char*)"tcp://182.254.243.31:30011"); //simnow°×Ìì
-	//g_pMdUserApi->RegisterFront((char*)"tcp://182.254.243.31:30012"); //simnowÍíÉÏ
-	//g_pMdUserApi->RegisterFront((char*)"tcp://182.254.243.31:40011"); //simnowÈ«Ìì
+	// g_pMdUserApi->RegisterFront((char*)"tcp://101.226.254.149:53213"); //simnowï¿½ï¿½ï¿½ï¿½
+	g_pMdUserApi->RegisterFront((char*)env.get("CTP_Market_Url"));
+	//g_pMdUserApi->RegisterFront((char*)"tcp://182.254.243.31:30012"); //simnowï¿½ï¿½ï¿½ï¿½
+	//g_pMdUserApi->RegisterFront((char*)"tcp://182.254.243.31:40011"); //simnowÈ«ï¿½ï¿½
 	//g_pMdUserApi->RegisterFront((char*)"tcp://114.80.104.122:51213");
-	g_pMdUserApi->Init();													// Á¬½ÓÔËÐÐ
+	g_pMdUserApi->Init();													// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   //g_pMdUserApi->Join();
 	pUserApi = CThostFtdcTraderApi::CreateFtdcTraderApi();
 	ptdUserSpi = new  CTraderSpi();
 	pUserApi->RegisterSpi(ptdUserSpi);
-	//pUserApi->RegisterFront((char*)"tcp://220.248.84.86:21305");//Õý³£½»Ò×Ê±¶Î
+	//pUserApi->RegisterFront((char*)"tcp://220.248.84.86:21305");//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 //	pUserApi->RegisterFront((char*)"tcp://114.94.59.94:21305");
-	 pUserApi->RegisterFront((char*)"tcp://182.254.243.31:30001"); //simnow°×Ìì
-	// pUserApi->RegisterFront((char*)"tcp://182.254.243.31:30002"); //simnowÍíÉÏ
-	//pUserApi->RegisterFront((char*)"tcp://182.254.243.31:40001");//simnowÈ«Ìì
-	//pUserApi->RegisterFront((char*)"tcp://101.230.79.235:33205"); //ºêÔ¶ÆÚ»õ²âÊÔ
-	//pUserApi->RegisterFront((char*)"tcp://175.200.217.40:41207"); //·ÉÌ©
+	// pUserApi->RegisterFront((char*)"tcp://101.226.254.149:53205"); //simnowï¿½ï¿½ï¿½ï¿½
+	pUserApi->RegisterFront((char*)env.get("CTP_Trade_Url"));
+	// pUserApi->RegisterFront((char*)"tcp://182.254.243.31:30002"); //simnowï¿½ï¿½ï¿½ï¿½
+	//pUserApi->RegisterFront((char*)"tcp://182.254.243.31:40001");//simnowÈ«ï¿½ï¿½
+	//pUserApi->RegisterFront((char*)"tcp://101.230.79.235:33205"); //ï¿½ï¿½Ô¶ï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½
+	//pUserApi->RegisterFront((char*)"tcp://175.200.217.40:41207"); //ï¿½ï¿½Ì©
 	pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
 	pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
 	pUserApi->Init();
@@ -350,15 +353,15 @@ MainWindow::MainWindow(QWidget* parent) :
 	ui->LotsNum->setText("1");
 	refreshMonitorCountersUi();
 	
-	// ³õÊ¼»¯ÍøÂç×´Ì¬ÏÔÊ¾
+	// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½Ê¾
 	QString ShowStr = "";
-	ShowStr = QString::fromLocal8Bit("ÍøÂçÕý³£");
+	ShowStr = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 	ui->lineEdit_28->setText(ShowStr);
 
 
-	//¶¨Òå²¨¶¯ÂÊ²¿·Ö
+	//ï¿½ï¿½ï¿½å²¨ï¿½ï¿½ï¿½Ê²ï¿½ï¿½ï¿½
 
-	   ///////////////////////WT3ÓÒ¼ü²Ëµ¥
+	   ///////////////////////WT3ï¿½Ò¼ï¿½ï¿½Ëµï¿½
 
 	connect(ui->pushButton_T1, SIGNAL(clicked(bool)), this, SLOT(on_pushButton_T1_clicked()));
 
@@ -366,15 +369,15 @@ MainWindow::MainWindow(QWidget* parent) :
 
 
 
-	// Á¬½ÓÍøÂç×´Ì¬ÐÅºÅ
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½Åºï¿½
 	connect((const QObject*)ptdUserSpi, SIGNAL(networkStatusChanged(bool)), this, SLOT(updateNetworkStatus(bool)));
 	
-	// ²âÊÔ¶ÏÍø°´Å¥
+	// ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½Å¥
 	connect(ui->pushButton_TestNetwork, SIGNAL(clicked()), this, SLOT(on_pushButton_TestNetwork_clicked()));
 
 	connect(ui->pushButton_logout, SIGNAL(clicked()), this, SLOT(on_pushButton_logout_clicked()));
 
-	// Îª tableWT_2 ÆôÓÃÓÒ¼ü²Ëµ¥£¨³·µ¥£©
+	// Îª tableWT_2 ï¿½ï¿½ï¿½ï¿½ï¿½Ò¼ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	ui->tableWT_2->setContextMenuPolicy(Qt::CustomContextMenu);
 	connect(ui->tableWT_2, SIGNAL(customContextMenuRequested(const QPoint&)), this, SLOT(OnWTmenu(const QPoint&)));
 	connect(ui->actioncd, SIGNAL(triggered()), this, SLOT(ct()));
@@ -382,12 +385,12 @@ MainWindow::MainWindow(QWidget* parent) :
 
 
 	
-	//µã»÷µ¼ÈëÇ°¼¸ÈÕKÏß
-	// ÔÚBtnµÇÂ¼ÀïÃæµ¼Èë
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Kï¿½ï¿½
+	// ï¿½ï¿½Btnï¿½ï¿½Â¼ï¿½ï¿½ï¿½æµ¼ï¿½ï¿½
 
 
 
-	///////////////////////ÓÒ¼ü²Ëµ¥
+	///////////////////////ï¿½Ò¼ï¿½ï¿½Ëµï¿½
 	Sleep(1000);
 	QTimer* timerT = new QTimer;
 	connect(timerT, &QTimer::timeout, this, [&]() {
@@ -397,7 +400,7 @@ MainWindow::MainWindow(QWidget* parent) :
 	timerT->start(50);
 	QTimer* timer = new QTimer;
 	connect(timer, &QTimer::timeout, this, [&]() {
-		//nºÁÃëµ÷ÓÃÒ»´Î£¬Ïë¸ÉÉ¶¶¼ÐÐ, µ«Ö»ÄÜ½»Ò×Ê±¼ä
+		//nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î£ï¿½ï¿½ï¿½ï¿½É¶ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½Ö»ï¿½Ü½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 		if (TimeBar == 1)
 		{
 			// ui->pushButton->click();
@@ -406,7 +409,7 @@ MainWindow::MainWindow(QWidget* parent) :
 		});
 	timer->start(100);
 
-    // ¼ì²é SSL ×´Ì¬
+    // ï¿½ï¿½ï¿½ SSL ×´Ì¬
     checkSslStatus();
 }
 
@@ -427,7 +430,7 @@ void MainWindow::checkSslStatus()
              runtimeVersion.isEmpty() ? "N/A" : runtimeVersion));
     
     if (!supportsSsl) {
-        QString msg = QString::fromLocal8Bit("SSL Î´ÆôÓÃ - ÓÊ¼þ·¢ËÍ¹¦ÄÜ½«²»¿ÉÓÃ¡£Çë°²×° OpenSSL ¿â (libssl-1_1-x64.dll ºÍ libcrypto-1_1-x64.dll) µ½³ÌÐòÄ¿Â¼¡£");
+        QString msg = QString::fromLocal8Bit("SSL Î´ï¿½ï¿½ï¿½ï¿½ - ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½Ü½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¡ï¿½ï¿½ë°²×° OpenSSL ï¿½ï¿½ (libssl-1_1-x64.dll ï¿½ï¿½ libcrypto-1_1-x64.dll) ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¿Â¼ï¿½ï¿½");
         ui->lineEdit_28->setText(msg);
         TradeLogger::instance().logError(msg);
     }
@@ -477,31 +480,31 @@ void MainWindow::ReceiveHQ(QString Tick)
 void MainWindow::ReceiveCJ(QString Tick)
 {
 	QStringList strlist = Tick.split(",");
-	QString buysell = strlist.at(2);  // 0 ÂòÈë 1Âô³ö
-	QString openclose = strlist.at(3); // 0¿ª²Ö 1Æ½²Ö 3 Æ½×ò 4 Æ½½ñ
+	QString buysell = strlist.at(2);  // 0 ï¿½ï¿½ï¿½ï¿½ 1ï¿½ï¿½ï¿½ï¿½
+	QString openclose = strlist.at(3); // 0ï¿½ï¿½ï¿½ï¿½ 1Æ½ï¿½ï¿½ 3 Æ½ï¿½ï¿½ 4 Æ½ï¿½ï¿½
 	int buysellI = buysell.toInt();
 	int opencloseI = openclose.toInt();
-	QString CJPriceQ = strlist.at(5); // ÕâÀï¿ÉÒªÐ¡ÐÄ°¡ 
+	QString CJPriceQ = strlist.at(5); // ï¿½ï¿½ï¿½ï¿½ï¿½ÒªÐ¡ï¿½Ä°ï¿½ 
 	QString dmT = strlist.at(1);
 	int lotsT = strlist.at(4).toDouble();
 	double CJPrice = CJPriceQ.toDouble();
 
-	  //ÏÔÊ¾³É½»±í
+	  //ï¿½ï¿½Ê¾ï¿½É½ï¿½ï¿½ï¿½
 	if (strlist.at(2) == "0") {
-		buysell = QString::fromLocal8Bit("ÂòÈë");
+		buysell = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 	else {
-		buysell = QString::fromLocal8Bit("Âô³ö");
+		buysell = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 
 	if (strlist.at(3) == "0") {
-		openclose = QString::fromLocal8Bit("¿ª²Ö");
+		openclose = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 	else if (strlist.at(3) == "4") {
-		openclose = QString::fromLocal8Bit("Æ½×ò");
+		openclose = QString::fromLocal8Bit("Æ½ï¿½ï¿½");
 	}
 	else {
-		openclose = QString::fromLocal8Bit("Æ½½ñ");
+		openclose = QString::fromLocal8Bit("Æ½ï¿½ï¿½");
 	}
 	int row = ui->tableCJ_2->rowCount();
 	ui->tableCJ_2->insertRow(row);
@@ -522,19 +525,19 @@ void MainWindow::ReceiveWT(QString Tick)
 	QString buysell = "";
 	QString openclose = "";
 	if (strlist.at(2) == "0") {
-		buysell = QString::fromLocal8Bit("ÂòÈë");
+		buysell = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 	else {
-		buysell = QString::fromLocal8Bit("Âô³ö");
+		buysell = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 	if (strlist.at(3) == "0") {
-		openclose = QString::fromLocal8Bit("¿ª²Ö");
+		openclose = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 	}
 	else if (strlist.at(3) == "4") {
-		openclose = QString::fromLocal8Bit("Æ½×ò");
+		openclose = QString::fromLocal8Bit("Æ½ï¿½ï¿½");
 	}
 	else {
-		openclose = QString::fromLocal8Bit("Æ½½ñ");
+		openclose = QString::fromLocal8Bit("Æ½ï¿½ï¿½");
 	}
 	for (int i = 0; i < ui->tableWT_2->rowCount(); i++)
 	{
@@ -568,14 +571,14 @@ void MainWindow::ReceiveWT(QString Tick)
 
 void MainWindow::on_pushButton_6_clicked()
 {
-	// Ïà¹ØUIÓë¼ÆÊýÂß¼­ÒÑÒÆ³ý£¬±£Áô¿Õ²Û·ÀÖ¹Á¬½Ó²ÐÁôµ¼ÖÂ±àÒëÎÊÌâ¡£
+	// ï¿½ï¿½ï¿½UIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½Æ³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ²Û·ï¿½Ö¹ï¿½ï¿½ï¿½Ó²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â¡£
 }
 void MainWindow::on_pushButton_7_clicked()
 {
 	CThostFtdcQryOrderField req = { 0 };
 	memset(&req, 0, sizeof(req));
-	strcpy(req.BrokerID, "9999");
-	strcpy(req.InvestorID, "094287");
+	strcpy(req.BrokerID, env.get("BrokerID"));
+	strcpy(req.InvestorID, env.get("CTP_Account"));
 	int showPushButton_7N = pUserApi->ReqQryOrder(&req, ++iRequestID);
 }
 
@@ -600,10 +603,10 @@ void MainWindow::ReceiveCC(QString Tick)
 	QStringList strlist = Tick.split(",");
 	QString lx;
 	if (strlist.at(1) == "2") {
-		lx = QString::fromLocal8Bit("Âò");
+		lx = QString::fromLocal8Bit("ï¿½ï¿½");
 	}
 	else if (strlist.at(1) == "3") {
-		lx = QString::fromLocal8Bit("Âô");
+		lx = QString::fromLocal8Bit("ï¿½ï¿½");
 	}
 	int row = ui->tableCC_2->rowCount();
 	ui->tableCC_2->insertRow(row);
@@ -661,15 +664,15 @@ void MainWindow::ct()
 bool MainWindow::isNonTradingDay(int year, int month, int day, const std::unordered_set<std::string>& holidays)
 {
 	std::tm date = {};
-	date.tm_year = year - 1900; // tm_year ÊÇ´Ó 1900 Äê¿ªÊ¼µÄÄêÊý
-	date.tm_mon = month - 1;    // tm_mon ÊÇ´Ó 0 ¿ªÊ¼µÄÔÂ·Ý
+	date.tm_year = year - 1900; // tm_year ï¿½Ç´ï¿½ 1900 ï¿½ê¿ªÊ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	date.tm_mon = month - 1;    // tm_mon ï¿½Ç´ï¿½ 0 ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½Â·ï¿½
 	date.tm_mday = day;
-	std::mktime(&date); // ¹æ·¶»¯ÈÕÆÚ½á¹¹
+	std::mktime(&date); // ï¿½æ·¶ï¿½ï¿½ï¿½ï¿½ï¿½Ú½á¹¹
 
-	// ¼ì²éÊÇ·ñÊÇÖÜÄ©
+	// ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½Ä©
 	bool isWeekend = (date.tm_wday == 6) || (date.tm_wday == 0);
 
-	// ¼ì²éÊÇ·ñÔÚ¼ÙÆÚÁÐ±íÖÐ
+	// ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½Ú¼ï¿½ï¿½ï¿½ï¿½Ð±ï¿½ï¿½ï¿½
 	std::ostringstream oss;
 	oss << std::put_time(&date, "%Y%m%d");
 	std::string formattedDate = oss.str();
@@ -683,9 +686,9 @@ std::unordered_set<std::string> MainWindow::readHolidaysFromCSV(const std::strin
 	std::ifstream file(filename);
 	std::string line;
 	while (std::getline(file, line)) {
-		// È¥³ýÐÐÎ²µÄ»»ÐÐ·û£¨Èç¹ûÐèÒªµÄ»°£¬Ò²¿ÉÒÔÈ¥³ýÇ°µ¼ºÍÎ²Ëæ¿Õ¸ñ£©
+		// È¥ï¿½ï¿½ï¿½ï¿½Î²ï¿½Ä»ï¿½ï¿½Ð·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½Ä»ï¿½ï¿½ï¿½Ò²ï¿½ï¿½ï¿½ï¿½È¥ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Î²ï¿½ï¿½Õ¸ï¿½
 		line.erase(std::remove(line.begin(), line.end(), '\n'), line.end());
-		// Ö±½ÓÌí¼Óµ½¼ÙÆÚ¼¯ºÏÖÐ£¨¼ÙÉèÃ¿ÐÐ¶¼ÊÇÒ»¸öÓÐÐ§µÄ¼ÙÆÚÈÕÆÚ£©
+		// Ö±ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ú¼ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½Ð¶ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½
 		holidays.insert(line);
 	}
 	file.close();
@@ -696,21 +699,21 @@ std::vector<std::string> MainWindow::getTradingDays(int year, const std::unorder
 	std::vector<std::string> tradingDays;
 	std::tm firstDayOfYear = {};
 	firstDayOfYear.tm_year = year - 1900;
-	firstDayOfYear.tm_mon = 0; // Ò»ÔÂ
+	firstDayOfYear.tm_mon = 0; // Ò»ï¿½ï¿½
 	firstDayOfYear.tm_mday = 1;
-	std::mktime(&firstDayOfYear); // ³õÊ¼»¯ÈÕÆÚ½á¹¹
+	std::mktime(&firstDayOfYear); // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½Ú½á¹¹
 
 	std::tm currentDate = firstDayOfYear;
 	while (currentDate.tm_year == year - 1900) {
 		if (!isNonTradingDay(currentDate.tm_year + 1900, currentDate.tm_mon + 1, currentDate.tm_mday, holidays)) {
-			// ¸ñÊ½»¯ÈÕÆÚÎª YYYYMMDD ²¢Ìí¼Óµ½½á¹ûÏòÁ¿ÖÐ
+			// ï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îª YYYYMMDD ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			std::ostringstream oss;
 			oss << std::put_time(&currentDate, "%Y%m%d");
 			tradingDays.push_back(oss.str());
 		}
-		// Ç°½øµ½ÏÂÒ»Ìì
+		// Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½
 		currentDate.tm_mday++;
-		std::mktime(&currentDate); // ÖØÐÂ¹æ·¶»¯ÈÕÆÚ½á¹¹ÒÔ´¦ÀíÔÂ·ÝºÍÄê·ÝµÄ±ä¸ü
+		std::mktime(&currentDate); // ï¿½ï¿½ï¿½Â¹æ·¶ï¿½ï¿½ï¿½ï¿½ï¿½Ú½á¹¹ï¿½Ô´ï¿½ï¿½ï¿½ï¿½Â·Ýºï¿½ï¿½ï¿½ÝµÄ±ï¿½ï¿½
 	}
 
 	return tradingDays;
@@ -720,18 +723,21 @@ void MainWindow::on_pushButton_4_clicked()
 	CThostFtdcReqUserLoginField req;
 	memset(&req, 0, sizeof(req));
 
-	strcpy(req.BrokerID, "9999");
-	strcpy(req.UserID, "094287");
-	strcpy(req.Password, "430103wangkan~");
+	// strcpy(req.BrokerID, "66666");
+	// strcpy(req.UserID, "7120203110");
+	// strcpy(req.Password, "12344321");
+	strcpy(req.BrokerID, env.get("BrokerID"));
+	strcpy(req.UserID, env.get("CTP_Account"));
+	strcpy(req.Password, env.get("CTP_Password"));
 	int iResult = pUserApi->ReqUserLogin(&req, ++iRequestID);
 	if (iResult == -1)
 	{
-		ui->lineEdit_22->setText(QString::fromLocal8Bit("ÕË»§Ã»ÓÐµÇÂ¼"));
+		ui->lineEdit_22->setText(QString::fromLocal8Bit("ï¿½Ë»ï¿½Ã»ï¿½Ðµï¿½Â¼"));
 		TradeLogger::instance().logError("UI login button pressed, ReqUserLogin failed to send.");
 	}
 	if (iResult == 0)
 	{
-		ui->lineEdit_22->setText(QString::fromLocal8Bit("ÕË»§µÇÂ¼³É¹¦"));
+		ui->lineEdit_22->setText(QString::fromLocal8Bit("ï¿½Ë»ï¿½ï¿½ï¿½Â¼ï¿½É¹ï¿½"));
 		TradeLogger::instance().logSystem("UI login button pressed, ReqUserLogin sent.");
 	}
 	
@@ -741,25 +747,27 @@ void MainWindow::on_pushButton_logout_clicked()
 {
 	if (pUserApi == nullptr)
 	{
-		ui->lineEdit_22->setText(QString::fromLocal8Bit("ÕË»§µÇ³öÊ§°Ü"));
+		ui->lineEdit_22->setText(QString::fromLocal8Bit("ï¿½Ë»ï¿½ï¿½Ç³ï¿½Ê§ï¿½ï¿½"));
 		TradeLogger::instance().logError("Logout failed: trader api is null.");
 		return;
 	}
 
 	CThostFtdcUserLogoutField req;
 	memset(&req, 0, sizeof(req));
-	strcpy(req.BrokerID, "9999");
-	strcpy(req.UserID, "094287");
+	// strcpy(req.BrokerID, "66666");
+	// strcpy(req.UserID, "7120203110");
+	strcpy(req.BrokerID, env.get("BrokerID"));
+	strcpy(req.UserID, env.get("CTP_Account"));
 
 	int iResult = pUserApi->ReqUserLogout(&req, ++iRequestID);
 	if (iResult == 0)
 	{
-		ui->lineEdit_22->setText(QString::fromLocal8Bit("ÕË»§µÇ³ö"));
+		ui->lineEdit_22->setText(QString::fromLocal8Bit("ï¿½Ë»ï¿½ï¿½Ç³ï¿½"));
 		TradeLogger::instance().logSystem("ReqUserLogout sent.");
 	}
 	else
 	{
-		ui->lineEdit_22->setText(QString::fromLocal8Bit("ÕË»§µÇ³öÊ§°Ü"));
+		ui->lineEdit_22->setText(QString::fromLocal8Bit("ï¿½Ë»ï¿½ï¿½Ç³ï¿½Ê§ï¿½ï¿½"));
 		TradeLogger::instance().logError(QString("ReqUserLogout failed to send, ret=%1").arg(iResult));
 	}
 }
@@ -826,9 +834,15 @@ void MainWindow::on_pushButton_3_clicked()
 	refreshMonitorCountersUi();
 	const int threshold = getOrderAlertThreshold();
 	if (m_orderCount > threshold) {
-		notifyMonitorAlert(QString::fromLocal8Bit("±¨µ¥±ÊÊý³¬¹ýãÐÖµ"),
-			QString::fromLocal8Bit("±¨µ¥±ÊÊý=%1£¬ãÐÖµ=%2").arg(m_orderCount).arg(threshold),
+		notifyMonitorAlert(QString::fromLocal8Bit("ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½Æ³ï¿½ï¿½ï¿½ï¿½ï¿½Öµ"),
+			QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½=%1ï¿½ï¿½ï¿½ï¿½Öµ=%2").arg(m_orderCount).arg(threshold),
 			false);
+		// ï¿½ï¿½ï¿½ï¿½ï¿½×´ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ÖµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½Î±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½
+		if (m_orderCount == threshold + 1) {
+			QMessageBox::information(this,
+				QString::fromLocal8Bit("ï¿½ï¿½Ê¾"),
+				QString::fromLocal8Bit("ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½Æ¹ï¿½ï¿½ï¿½Öµ"));
+		}
 	}
 
 }
@@ -836,57 +850,63 @@ void MainWindow::on_pushButton_3_clicked()
 void MainWindow::on_pushButton_29_clicked()
 {
 	if (ptdUserSpi == nullptr) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î´Á¬½Ó"));
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î´ï¿½ï¿½ï¿½ï¿½"));
 		TradeLogger::instance().logError("Cancel order failed: trader spi is null.");
 		return;
 	}
 	const int rowCount = ui->tableWT_2->rowCount();
 	if (rowCount <= 0) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("ÎÞÎ¯ÍÐ"));
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½ï¿½Î¯ï¿½ï¿½"));
 		TradeLogger::instance().logMonitor("Cancel order skipped: no order rows.");
 		return;
 	}
 	int targetRow = ui->tableWT_2->currentRow();
 	if (targetRow < 0 || targetRow >= rowCount) {
-		targetRow = rowCount - 1; // Ä¬ÈÏ³·×îºóÒ»ÌõÎ¯ÍÐ
+		targetRow = rowCount - 1; // Ä¬ï¿½Ï³ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Î¯ï¿½ï¿½
 	}
 	QTableWidgetItem* statusItem = ui->tableWT_2->item(targetRow, 6);
 	QTableWidgetItem* orderSysItem = ui->tableWT_2->item(targetRow, 7);
 	QTableWidgetItem* exchangeItem = ui->tableWT_2->item(targetRow, 8);
 	if (statusItem == nullptr || orderSysItem == nullptr || exchangeItem == nullptr) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î¯ÍÐÊý¾ÝÈ±Ê§"));
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È±Ê§"));
 		TradeLogger::instance().logError("Cancel order failed: selected row data missing.");
 		return;
 	}
 	const QString status = statusItem->text().trimmed();
-	if (status == QString::fromLocal8Bit("ÒÑ³·µ¥")) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("ÒÑ³·"));
+	if (status == QString::fromLocal8Bit("ï¿½Ñ³ï¿½ï¿½ï¿½")) {
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½Ñ³ï¿½"));
 		TradeLogger::instance().logMonitor("Cancel order skipped: order already canceled.");
 		return;
 	}
-	if (status == QString::fromLocal8Bit("È«²¿³É½»")) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("ÒÑ³É"));
+	if (status == QString::fromLocal8Bit("È«ï¿½ï¿½ï¿½É½ï¿½")) {
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½Ñ³ï¿½"));
 		TradeLogger::instance().logMonitor("Cancel order skipped: order already fully traded.");
 		return;
 	}
-	// CTP µÄ OrderSysID ¿ÉÄÜ°üº¬Ç°µ¼¿Õ¸ñ£¬²»ÄÜ trim£¬·ñÔò»áµ¼ÖÂ¡°ÕÒ²»µ½¶ÔÓ¦±¨µ¥¡±¡£
+	// CTP ï¿½ï¿½ OrderSysID ï¿½ï¿½ï¿½Ü°ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½Õ¸ñ£¬²ï¿½ï¿½ï¿½ trimï¿½ï¿½ï¿½ï¿½ï¿½ï¿½áµ¼ï¿½Â¡ï¿½ï¿½Ò²ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	const QString orderSysID = orderSysItem->text();
 	const QString exchangeID = exchangeItem->text().trimmed();
 	if (orderSysID.trimmed().isEmpty() || exchangeID.isEmpty()) {
-		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î¯ÍÐºÅÎª¿Õ"));
+		ui->lineEdit_29->setText(QString::fromLocal8Bit("Î¯ï¿½Ðºï¿½Îªï¿½ï¿½"));
 		TradeLogger::instance().logError("Cancel order failed: orderSysId or exchange empty.");
 		return;
 	}
-	ptdUserSpi->ReqOrderAction("9999", orderSysID, exchangeID);
-	ui->lineEdit_29->setText(QString::fromLocal8Bit("ÒÑ·¢³·µ¥"));
+	ptdUserSpi->ReqOrderAction("66666", orderSysID, exchangeID);
+	ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½Ñ·ï¿½ï¿½ï¿½ï¿½ï¿½"));
 	TradeLogger::instance().logTrade(QString("UI send cancel, orderSysId=%1, exchange=%2").arg(orderSysID).arg(exchangeID));
 	++m_cancelCount;
 	refreshMonitorCountersUi();
 	const int threshold = getCancelAlertThreshold();
 	if (m_cancelCount > threshold) {
-		notifyMonitorAlert(QString::fromLocal8Bit("³·µ¥±ÊÊý³¬¹ýãÐÖµ"),
-			QString::fromLocal8Bit("³·µ¥±ÊÊý=%1£¬ãÐÖµ=%2").arg(m_cancelCount).arg(threshold),
+		notifyMonitorAlert(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ"),
+			QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½=%1ï¿½ï¿½ï¿½ï¿½Öµ=%2").arg(m_cancelCount).arg(threshold),
 			false);
+		// ï¿½ï¿½ï¿½ï¿½ï¿½×´ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ÖµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½Î³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½
+		if (m_cancelCount == threshold + 1) {
+			QMessageBox::information(this,
+				QString::fromLocal8Bit("ï¿½ï¿½Ê¾"),
+				QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ"));
+		}
 	}
 }
 
@@ -906,17 +926,17 @@ map<string, tuple<double, double, double, double>> MainWindow::generateOHLCV(con
 {
 	map<string, tuple<double, double, double, double>> ohlcv_data;
 	string previous_minute = "";
-	double open_price = 0, high_price = 0, low_price = DBL_MAX, close_price = 0; // ³õÊ¼»¯¼Û¸ñ±äÁ¿
+	double open_price = 0, high_price = 0, low_price = DBL_MAX, close_price = 0; // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½Û¸ï¿½ï¿½ï¿½ï¿½
 
 	for (const auto& record : records) {
 		string minute = minuteKey(record.time);
 
 		if (minute != previous_minute) {
-			// Èç¹û·ÖÖÓ¸Ä±äÁË£¬±£´æÇ°Ò»¸ö·ÖÖÓµÄÊý¾Ý£¨Èç¹ûÓÐµÄ»°£©
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¸Ä±ï¿½ï¿½Ë£ï¿½ï¿½ï¿½ï¿½ï¿½Ç°Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½ï¿½ÐµÄ»ï¿½ï¿½ï¿½
 			if (!previous_minute.empty()) {
 				ohlcv_data[previous_minute] = make_tuple(open_price, high_price, low_price, close_price);
 			}
-			// ³õÊ¼»¯ÐÂ·ÖÖÓµÄÊý¾Ý
+			// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½Â·ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½
 			open_price = record.currentPrice;
 			high_price = record.currentPrice;
 			low_price = record.currentPrice;
@@ -924,14 +944,14 @@ map<string, tuple<double, double, double, double>> MainWindow::generateOHLCV(con
 			previous_minute = minute;
 		}
 		else {
-			// ¸üÐÂµ±Ç°·ÖÖÓµÄÊý¾Ý
+			// ï¿½ï¿½ï¿½Âµï¿½Ç°ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½
 			high_price = max(high_price, record.currentPrice);
 			low_price = min(low_price, record.currentPrice);
 			close_price = record.currentPrice;
 		}
 	}
 
-	// ±£´æ×îºóÒ»¸ö·ÖÖÓµÄÊý¾Ý
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½
 	if (!previous_minute.empty()) {
 		ohlcv_data[previous_minute] = make_tuple(open_price, high_price, low_price, close_price);
 	}
@@ -941,41 +961,41 @@ map<string, tuple<double, double, double, double>> MainWindow::generateOHLCV(con
 
 tuple<double, double> MainWindow::calculateOHLC(const string& filename)
 {
-	// ÓÃÓÚ´æ´¢×ÜÌåOHLCÊý¾ÝµÄ±äÁ¿
+	// ï¿½ï¿½ï¿½Ú´æ´¢ï¿½ï¿½ï¿½ï¿½OHLCï¿½ï¿½ï¿½ÝµÄ±ï¿½ï¿½ï¿½
 	double overall_open_price = 0.0;
 	double overall_high_price = numeric_limits<double>::lowest();
 	double overall_low_price = numeric_limits<double>::max();
 	double overall_close_price = 0.0;
-	bool first_valid_line = true; // ±ê¼ÇÊÇ·ñÎªÎÄ¼þµÄµÚÒ»ÐÐÓÐÐ§Êý¾Ý£¨ÓÃÓÚÉèÖÃ¿ªÅÌ¼Û£©
+	bool first_valid_line = true; // ï¿½ï¿½ï¿½ï¿½Ç·ï¿½Îªï¿½Ä¼ï¿½ï¿½Äµï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½Ì¼Û£ï¿½
 
-	// ´´½¨ÊäÈëÎÄ¼þÁ÷¶ÔÏó
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	std::ifstream inputFile(filename);
 
-	// ¼ì²éÎÄ¼þÊÇ·ñ³É¹¦´ò¿ª
+	// ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½Ç·ï¿½É¹ï¿½ï¿½ï¿½
 	if (!inputFile.is_open()) {
-		std::cerr << "ÎÞ·¨´ò¿ªÎÄ¼þ: " << filename << std::endl;
-		// ÕâÀïÎÒÃÇ¿ÉÒÔÑ¡ÔñÅ×³öÒì³£»ò·µ»ØÌØ¶¨µÄ´íÎóÖµ
-		// ÎªÁË¼ò»¯£¬ÕâÀï½ö·µ»Ø×îµÍºÍ×î¸ßµÄ¿ÉÄÜdoubleÖµ×÷Îª´íÎó±êÖ¾
+		std::cerr << "ï¿½Þ·ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½: " << filename << std::endl;
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½×³ï¿½ï¿½ì³£ï¿½ò·µ»ï¿½ï¿½Ø¶ï¿½ï¿½Ä´ï¿½ï¿½ï¿½Öµ
+		// Îªï¿½Ë¼ò»¯£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Íºï¿½ï¿½ï¿½ßµÄ¿ï¿½ï¿½ï¿½doubleÖµï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½Ö¾
 		return make_tuple(numeric_limits<double>::lowest(), numeric_limits<double>::max());
 	}
 
-	// ¶ÁÈ¡²¢¶ªÆúµÚÒ»ÐÐ£¨¼ÙÉèËüÊÇÎÞÐ§Êý¾Ý£©
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½
 	string firstInvalidLine;
 	getline(inputFile, firstInvalidLine);
 
-	// ¶ÁÈ¡ÎÄ¼þÄÚÈÝ²¢½âÎö
+	// ï¿½ï¿½È¡ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Ý²ï¿½ï¿½ï¿½ï¿½ï¿½
 	std::string line;
 	while (std::getline(inputFile, line)) {
-		// Ê¹ÓÃ×Ö·û´®Á÷½âÎöÃ¿Ò»ÐÐ
+		// Ê¹ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿Ò»ï¿½ï¿½
 		std::stringstream ss(line);
 		std::string instrumentID, time, lastPrice, bid1Price, bid1Vol, ask1Price, ask1Vol;
 
-		// ¶ÁÈ¡×Ö¶Î£¨×¢Òâ£ºÕâÀï¼ÙÉè×Ö¶ÎÖ®¼äÊÇÓÉ¿Õ¸ñ·Ö¸ôµÄ£©
+		// ï¿½ï¿½È¡ï¿½Ö¶Î£ï¿½×¢ï¿½â£ºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½Ö®ï¿½ï¿½ï¿½ï¿½ï¿½É¿Õ¸ï¿½Ö¸ï¿½ï¿½Ä£ï¿½
 		if (ss >> instrumentID >> time >> lastPrice >> bid1Price >> bid1Vol >> ask1Price >> ask1Vol) {
-			// ½«lastPrice×ª»»ÎªdoubleÀàÐÍ
+			// ï¿½ï¿½lastPrice×ªï¿½ï¿½Îªdoubleï¿½ï¿½ï¿½ï¿½
 			double currentPrice = stod(lastPrice);
 
-			// Èç¹ûÊÇÎÄ¼þµÄµÚÒ»ÐÐÓÐÐ§Êý¾Ý£¬ÉèÖÃ¿ªÅÌ¼Û
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½Äµï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½Ì¼ï¿½
 			if (first_valid_line) {
 				overall_open_price = currentPrice;
 				overall_high_price = currentPrice;
@@ -983,63 +1003,63 @@ tuple<double, double> MainWindow::calculateOHLC(const string& filename)
 				first_valid_line = false;
 			}
 			else {
-				// ¸üÐÂ×î¸ß¼ÛºÍ×îµÍ¼Û
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ûºï¿½ï¿½ï¿½Í¼ï¿½
 				overall_high_price = max(overall_high_price, currentPrice);
 				overall_low_price = min(overall_low_price, currentPrice);
 			}
 
-			// ¸üÐÂÊÕÅÌ¼Û£¨ÔÚÑ­»·µÄ×îºóÒ»´Îµü´úÖÐ£¬Ëü½«ÊÇÎÄ¼þµÄ×îºóÒ»±Ê½»Ò×¼Û¸ñ£©
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¼Û£ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Îµï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ê½ï¿½ï¿½×¼Û¸ï¿½
 			overall_close_price = currentPrice;
 		}
 		else {
-			std::cerr << "½âÎö´íÎó: ÎÞ·¨´ÓÐÐÖÐ¶ÁÈ¡ËùÓÐ×Ö¶Î" << std::endl;
+			std::cerr << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½Þ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½" << std::endl;
 		}
 	}
 
-	// ¹Ø±ÕÎÄ¼þ
+	// ï¿½Ø±ï¿½ï¿½Ä¼ï¿½
 	inputFile.close();
 
-	// ·µ»Ø×î¸ß¼ÛºÍ×îµÍ¼Û
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ûºï¿½ï¿½ï¿½Í¼ï¿½
 	return make_tuple(overall_high_price, overall_low_price);
 }
 
 tuple<double, double> MainWindow::calculateOHLCDOC(const string& filename)
 {
-	// ÓÃÓÚ´æ´¢×ÜÌåOHLCÊý¾ÝµÄ±äÁ¿
+	// ï¿½ï¿½ï¿½Ú´æ´¢ï¿½ï¿½ï¿½ï¿½OHLCï¿½ï¿½ï¿½ÝµÄ±ï¿½ï¿½ï¿½
 	double overall_open_price = 0.0;
 	double overall_high_price = numeric_limits<double>::lowest();
 	double overall_low_price = numeric_limits<double>::max();
 	double overall_close_price = 0.0;
-	bool first_valid_line = true; // ±ê¼ÇÊÇ·ñÎªÎÄ¼þµÄµÚÒ»ÐÐÓÐÐ§Êý¾Ý£¨ÓÃÓÚÉèÖÃ¿ªÅÌ¼Û£©
+	bool first_valid_line = true; // ï¿½ï¿½ï¿½ï¿½Ç·ï¿½Îªï¿½Ä¼ï¿½ï¿½Äµï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½Ì¼Û£ï¿½
 
-	// ´´½¨ÊäÈëÎÄ¼þÁ÷¶ÔÏó
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	std::ifstream inputFile(filename);
 
-	// ¼ì²éÎÄ¼þÊÇ·ñ³É¹¦´ò¿ª
+	// ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½Ç·ï¿½É¹ï¿½ï¿½ï¿½
 	if (!inputFile.is_open()) {
-		std::cerr << "ÎÞ·¨´ò¿ªÎÄ¼þ: " << filename << std::endl;
-		// ÕâÀïÎÒÃÇ¿ÉÒÔÑ¡ÔñÅ×³öÒì³£»ò·µ»ØÌØ¶¨µÄ´íÎóÖµ
-		// ÎªÁË¼ò»¯£¬ÕâÀï½ö·µ»Ø×îµÍºÍ×î¸ßµÄ¿ÉÄÜdoubleÖµ×÷Îª´íÎó±êÖ¾
+		std::cerr << "ï¿½Þ·ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½: " << filename << std::endl;
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½×³ï¿½ï¿½ì³£ï¿½ò·µ»ï¿½ï¿½Ø¶ï¿½ï¿½Ä´ï¿½ï¿½ï¿½Öµ
+		// Îªï¿½Ë¼ò»¯£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Íºï¿½ï¿½ï¿½ßµÄ¿ï¿½ï¿½ï¿½doubleÖµï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½Ö¾
 		return make_tuple(numeric_limits<double>::lowest(), numeric_limits<double>::max());
 	}
 
-	// ¶ÁÈ¡²¢¶ªÆúµÚÒ»ÐÐ£¨¼ÙÉèËüÊÇÎÞÐ§Êý¾Ý£©
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½
 	string firstInvalidLine;
 	getline(inputFile, firstInvalidLine);
 
-	// ¶ÁÈ¡ÎÄ¼þÄÚÈÝ²¢½âÎö
+	// ï¿½ï¿½È¡ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Ý²ï¿½ï¿½ï¿½ï¿½ï¿½
 	std::string line;
 	while (std::getline(inputFile, line)) {
-		// Ê¹ÓÃ×Ö·û´®Á÷½âÎöÃ¿Ò»ÐÐ
+		// Ê¹ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿Ò»ï¿½ï¿½
 		std::stringstream ss(line);
 		std::string instrumentID, time, lastPrice, bid1Price, bid1Vol, ask1Price, ask1Vol;
 
-		// ¶ÁÈ¡×Ö¶Î£¨×¢Òâ£ºÕâÀï¼ÙÉè×Ö¶ÎÖ®¼äÊÇÓÉ¿Õ¸ñ·Ö¸ôµÄ£©
+		// ï¿½ï¿½È¡ï¿½Ö¶Î£ï¿½×¢ï¿½â£ºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½Ö®ï¿½ï¿½ï¿½ï¿½ï¿½É¿Õ¸ï¿½Ö¸ï¿½ï¿½Ä£ï¿½
 		if (ss >> instrumentID >> time >> lastPrice >> bid1Price >> bid1Vol >> ask1Price >> ask1Vol) {
-			// ½«lastPrice×ª»»ÎªdoubleÀàÐÍ
+			// ï¿½ï¿½lastPrice×ªï¿½ï¿½Îªdoubleï¿½ï¿½ï¿½ï¿½
 			double currentPrice = stod(lastPrice);
 
-			// Èç¹ûÊÇÎÄ¼þµÄµÚÒ»ÐÐÓÐÐ§Êý¾Ý£¬ÉèÖÃ¿ªÅÌ¼Û
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½Äµï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½Ì¼ï¿½
 			if (first_valid_line) {
 				overall_open_price = currentPrice;
 				overall_high_price = currentPrice;
@@ -1047,23 +1067,23 @@ tuple<double, double> MainWindow::calculateOHLCDOC(const string& filename)
 				first_valid_line = false;
 			}
 			else {
-				// ¸üÐÂ×î¸ß¼ÛºÍ×îµÍ¼Û
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ûºï¿½ï¿½ï¿½Í¼ï¿½
 				overall_high_price = max(overall_high_price, currentPrice);
 				overall_low_price = min(overall_low_price, currentPrice);
 			}
 
-			// ¸üÐÂÊÕÅÌ¼Û£¨ÔÚÑ­»·µÄ×îºóÒ»´Îµü´úÖÐ£¬Ëü½«ÊÇÎÄ¼þµÄ×îºóÒ»±Ê½»Ò×¼Û¸ñ£©
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¼Û£ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Îµï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ê½ï¿½ï¿½×¼Û¸ï¿½
 			overall_close_price = currentPrice;
 		}
 		else {
-			std::cerr << "½âÎö´íÎó: ÎÞ·¨´ÓÐÐÖÐ¶ÁÈ¡ËùÓÐ×Ö¶Î" << std::endl;
+			std::cerr << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½Þ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½" << std::endl;
 		}
 	}
 
-	// ¹Ø±ÕÎÄ¼þ
+	// ï¿½Ø±ï¿½ï¿½Ä¼ï¿½
 	inputFile.close();
 
-	// ·µ»Ø×î¸ß¼ÛºÍ×îµÍ¼Û
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ûºï¿½ï¿½ï¿½Í¼ï¿½
 	return make_tuple(overall_open_price, overall_close_price);
 }
 
@@ -1075,8 +1095,8 @@ tuple<double, double, double> MainWindow::ShowSpecialData(const string& filename
 
 	ifstream inputFile(filename);
 	if (!inputFile.is_open()) {
-		cerr << "ÎÞ·¨´ò¿ªÎÄ¼þ: " << filename << endl;
-		// ·µ»ØÌØÊâÖµ±íÊ¾´íÎó£¨ÕâÀïÊ¹ÓÃ×îµÍ¿ÉÄÜµÄdoubleÖµ×÷ÎªÕ¼Î»·û£©
+		cerr << "ï¿½Þ·ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½: " << filename << endl;
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½Í¿ï¿½ï¿½Üµï¿½doubleÖµï¿½ï¿½ÎªÕ¼Î»ï¿½ï¿½ï¿½ï¿½
 		return make_tuple(LastPrice900, LastPrice1500, LastPrice230);
 	}
 
@@ -1085,7 +1105,7 @@ tuple<double, double, double> MainWindow::ShowSpecialData(const string& filename
 		stringstream ss(line);
 		string instrumentID, time, lastPrice, bid1Price, bid1Vol, ask1Price, ask1Vol;
 
-		// ¼ÙÉè×Ö¶ÎÖ®¼äÓÉÖÆ±í·û·Ö¸ô£¨Èç¹ûÊÇ¿Õ¸ñ£¬ÇëÏàÓ¦µØ¸ü¸Ä£©
+		// ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½Ö®ï¿½ï¿½ï¿½ï¿½ï¿½Æ±ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿Õ¸ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½Ø¸ï¿½ï¿½Ä£ï¿½
 		if (ss >> instrumentID >> time >> lastPrice >> bid1Price >> bid1Vol >> ask1Price >> ask1Vol) {
 			double currentPrice = stod(lastPrice);
 
@@ -1100,13 +1120,13 @@ tuple<double, double, double> MainWindow::ShowSpecialData(const string& filename
 			}
 		}
 		else {
-			cerr << "½âÎö´íÎó: ÎÞ·¨´ÓÐÐÖÐ¶ÁÈ¡ËùÓÐ×Ö¶Î" << endl;
+			cerr << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½Þ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½" << endl;
 		}
 	}
 
 	inputFile.close();
 
-	// ·µ»Ø°üº¬Èý¸öÌØ¶¨Ê±¼äµãµÄÏÖ¼Û¼ÇÂ¼µÄÔª×é
+	// ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¶ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ö¼Û¼ï¿½Â¼ï¿½ï¿½Ôªï¿½ï¿½
 	return make_tuple(LastPrice900, LastPrice1500, LastPrice230);
 }
 
@@ -1120,23 +1140,23 @@ vector<TickData> MainWindow::readTickData(const string& fileName)
 		return tickDataList;
 	}
 	string firstLine;
-	// ¶ÁÈ¡²¢¶ªÆúµÚÒ»ÐÐ
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½
 	if (getline(file, firstLine)) {
 		string line;
-		// ´ÓµÚ¶þÐÐ¿ªÊ¼¶ÁÈ¡
+		// ï¿½ÓµÚ¶ï¿½ï¿½Ð¿ï¿½Ê¼ï¿½ï¿½È¡
 		while (getline(file, line)) {
-			if (line.empty() || line[0] == '#') { // Ìø¹ý¿ÕÐÐ»ò×¢ÊÍÐÐ£¨Èç¹ûÓÐµÄ»°£©
+			if (line.empty() || line[0] == '#') { // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½×¢ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ÐµÄ»ï¿½ï¿½ï¿½
 				continue;
 			}
 
 			TickData tickData;
 			istringstream iss(line);
 
-			// ¼ÙÉè×Ö¶ÎÖ®¼äÓÉ¿Õ¸ñ»òÖÆ±í·û·Ö¸ô£¬²¢ÇÒ×Ö¶Î¿í¶ÈÊÇ¹Ì¶¨µÄ£¨ÕâÀïÐèÒª¸ù¾ÝÊµ¼ÊÇé¿öµ÷Õû£©
-			// ×¢Òâ£ºsetw ÔÚÕâÀï¿ÉÄÜ²»ÊÇ±ØÒªµÄ£¬³ý·ÇÄãÖªµÀÃ¿¸ö×Ö¶ÎµÄÈ·ÇÐ¿í¶È£¬²¢ÇÒÏ£Íû½Ø¶ÏËüÃÇ
-			// ÔÚÊµ¼ÊÓ¦ÓÃÖÐ£¬¸üºÃµÄ×ö·¨¿ÉÄÜÊÇÊ¹ÓÃ¸üÁé»îµÄ½âÎö·½·¨£¬±ÈÈç°´·Ö¸ô·û·Ö¸î×Ö·û´®
-			// µ«ÓÉÓÚÎÒÃÇÃ»ÓÐ¾ßÌåµÄ×Ö¶Î¿í¶ÈºÍ·Ö¸ô·ûÐÅÏ¢£¬ÕâÀïÖ»ÊÇ±£ÁôÁËÄãÔ­À´µÄ´úÂë½á¹¹
-			// Äã¿ÉÄÜÐèÒª¸ù¾ÝÊµ¼ÊÊý¾Ý¸ñÊ½½øÐÐµ÷Õû
+			// ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½Ö®ï¿½ï¿½ï¿½É¿Õ¸ï¿½ï¿½ï¿½Æ±ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Î¿ï¿½ï¿½ï¿½ï¿½Ç¹Ì¶ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+			// ×¢ï¿½â£ºsetw ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü²ï¿½ï¿½Ç±ï¿½Òªï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öªï¿½ï¿½Ã¿ï¿½ï¿½ï¿½Ö¶Îµï¿½È·ï¿½Ð¿ï¿½ï¿½È£ï¿½ï¿½ï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½Ø¶ï¿½ï¿½ï¿½ï¿½ï¿½
+			// ï¿½ï¿½Êµï¿½ï¿½Ó¦ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ã¸ï¿½ï¿½ï¿½ï¿½Ä½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ç°´ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½Ö·ï¿½ï¿½ï¿½
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ð¾ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Î¿ï¿½ï¿½ÈºÍ·Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½Ç±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½ï¿½Ä´ï¿½ï¿½ï¿½á¹¹
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½Ý¸ï¿½Ê½ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½
 			iss >> tickData.instrumentID
 				>> tickData.time
 				>> tickData.lastPrice
@@ -1146,7 +1166,7 @@ vector<TickData> MainWindow::readTickData(const string& fileName)
 				>> tickData.ask1Vol
 				>> tickData.volumeD;
 
-			// ½«½âÎöºóµÄÊý¾ÝÌí¼Óµ½ÁÐ±íÖÐ
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½Ð±ï¿½ï¿½ï¿½
 			tickDataList.push_back(tickData);
 		}
 	}
@@ -1173,7 +1193,7 @@ DataRecordTick MainWindow::parseLine(const std::string& line)
 		case 4: record.buyVolume1 = stoi(token); break;
 		case 5: record.sellPrice1 = stod(token); break;
 		case 6: record.sellVolume1 = stoi(token); break;
-			// Èç¹ûÓÐÆäËû×Ö¶Î£¬¿ÉÒÔÔÚÕâÀïÌí¼Ó case
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Î£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ case
 		}
 		++index;
 	}
@@ -1192,7 +1212,7 @@ vector<DataRecordTick> MainWindow::readDataFromFile(const string& filename)
 		return records;
 	}
 
-	// ¶ÁÈ¡²¢¶ªÆúµÚÒ»ÐÐ µÚÒ»ÐÐÊÇ½»Ò×Ëù18µã30×óÓÒµÄÒ»¸öÍÆËÍÊý¾Ý
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ç½ï¿½ï¿½ï¿½ï¿½ï¿½18ï¿½ï¿½30ï¿½ï¿½ï¿½Òµï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	getline(file, line);
 	while (getline(file, line)) {
 		records.push_back(parseLine(line));
@@ -1209,7 +1229,7 @@ unordered_map<string, tuple<double, double, double, double>> MainWindow::generat
 	double open_price = 0, high_price = 0, low_price = DBL_MAX, close_price = 0;
 
 	for (const auto& record : records) {
-		string minute = record.time.substr(0, 5); // ¼ÙÉèÊ±¼ä¸ñÊ½Îª HH:MM
+		string minute = record.time.substr(0, 5); // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ê½Îª HH:MM
 
 		if (minute != previous_minute) {
 			if (!previous_minute.empty()) {
@@ -1242,7 +1262,7 @@ unordered_map<string, tuple<double, double, double, double>> MainWindow::generat
 	double open_price = 0, high_price = 0, low_price = DBL_MAX, close_price = 0;
 
 	for (const auto& record : records) {
-		string minute = record.time.substr(0, 5); // ¼ÙÉèÊ±¼ä¸ñÊ½Îª HH:MM
+		string minute = record.time.substr(0, 5); // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ê½Îª HH:MM
 		if (minute != previous_minute) {
 			if (!previous_minute.empty()) {
 				ohlcv_data[previous_minute] = make_tuple(open_price, high_price, low_price, close_price);
@@ -1280,10 +1300,10 @@ int MainWindow::timeToMinutesSince2100(const std::string& timeStr)
 	qint64 secondsDifference = givenDateTime.secsTo(baseDateTime);
 	int minutesDifference = static_cast<int>(secondsDifference / 60);
 
-	// Èç¹û¸ø¶¨Ê±¼äÔÚ21:00Ö®Ç°£¬Ôò½«ÆäÊÓÎª´ÎÈÕµÄÊ±¼ä£¨µ«²»ÐèÒª±ê¼ÇÎª¸ºÊý£©
-	// ÎÒÃÇ¿ÉÒÔÍ¨¹ý¼òµ¥µØÌí¼ÓÒ»¸öÆ«ÒÆÁ¿£¨Ò»ÌìµÄ·ÖÖÓÊý£©À´ÊµÏÖÕâÒ»µã
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½21:00Ö®Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Õµï¿½Ê±ï¿½ä£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	// ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½òµ¥µï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½
 	if (givenDateTime < baseDateTime) {
-		minutesDifference += 24 * 60; // Ìí¼ÓÒ»ÌìµÄ·ÖÖÓÊý×÷ÎªÆ«ÒÆÁ¿
+		minutesDifference += 24 * 60; // ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªÆ«ï¿½ï¿½ï¿½ï¿½
 	}
 
 	return minutesDifference;
@@ -1297,7 +1317,7 @@ unordered_map<string, tuple<double, double, double, double>> MainWindow::generat
 
 	for (const auto& record : records) {
 		int minutesSince2100 = MainWindow::minutesSince2100(record.time);
-		int interval_index = std::floor(minutesSince2100 / 3.0); // ¼ÆËã3·ÖÖÓÇø¼äµÄË÷Òý
+		int interval_index = std::floor(minutesSince2100 / 3.0); // ï¿½ï¿½ï¿½ï¿½3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		std::string sortKey = std::to_string(interval_index);
 
 		if (sortKey != previous_interval) {
@@ -1333,14 +1353,14 @@ int MainWindow::minutesSince2100(const std::string& timeStr)
 	std::time_t rawtime = std::mktime(&tm);
 	std::tm* now = std::localtime(&rawtime);
 
-	// »ñÈ¡µ±Ìì21:00:00µÄtime_t±íÊ¾
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½21:00:00ï¿½ï¿½time_tï¿½ï¿½Ê¾
 	std::tm startOfDay = *now;
 	startOfDay.tm_hour = 21;
 	startOfDay.tm_min = 0;
 	startOfDay.tm_sec = 0;
 	std::time_t startOfDayTime = std::mktime(&startOfDay);
 
-	// ¼ÆËã·ÖÖÓ²î
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó²ï¿½
 	double diffInSeconds = std::difftime(rawtime, startOfDayTime);
 	return static_cast<int>(diffInSeconds / 60.0);
 }
@@ -1349,15 +1369,15 @@ bool MainWindow::stringToMinutes(const std::string& str, int& minutes)
 {
 	try {
 		minutes = stoi(str);
-		return true; // ×ª»»³É¹¦
+		return true; // ×ªï¿½ï¿½ï¿½É¹ï¿½
 	}
 	catch (const std::invalid_argument& e) {
 		std::cerr << "Invalid argument: " << e.what() << std::endl;
-		return false; // ×ª»»Ê§°Ü£¬²ÎÊýÎÞÐ§
+		return false; // ×ªï¿½ï¿½Ê§ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§
 	}
 	catch (const std::out_of_range& e) {
 		std::cerr << "Out of range: " << e.what() << std::endl;
-		return false; // ×ª»»Ê§°Ü£¬ÊýÖµ³¬³ö·¶Î§
+		return false; // ×ªï¿½ï¿½Ê§ï¿½Ü£ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î§
 	}
 }
 
@@ -1418,7 +1438,7 @@ double MainWindow::processMACDlastMinLowWhenNegative(const std::vector<double>& 
 {
 	size_t minLength = std::min(lowT10.size(), MACDHistogram.size());
 	if (minLength < 30) {
-		return std::numeric_limits<double>::quiet_NaN(); // Êý¾Ý²»×ã£¬·µ»ØÎÞÐ§Öµ
+		return std::numeric_limits<double>::quiet_NaN(); // ï¿½ï¿½ï¿½Ý²ï¿½ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§Öµ
 	}
 
 	double lastMinLowWhenNegative = std::numeric_limits<double>::max();
@@ -1428,44 +1448,44 @@ double MainWindow::processMACDlastMinLowWhenNegative(const std::vector<double>& 
 
 	for (size_t i = minLength - 1; i >= 30; --i) {
 		if (MACDHistogram[i] < 0 && !lastWasNegative) {
-			// ¿ªÊ¼Ò»¸öÐÂµÄ¸ºMACDÇø¼ä
+			// ï¿½ï¿½Ê¼Ò»ï¿½ï¿½ï¿½ÂµÄ¸ï¿½MACDï¿½ï¿½ï¿½ï¿½
 			validIntervalFound = true;
 			minLowInValidInterval = lowT10[i];
-			lastWasNegative = true; // ¸üÐÂ×´Ì¬£¬±íÊ¾µ±Ç°´¦ÓÚ¸ºMACDÇø¼ä
+			lastWasNegative = true; // ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ç°ï¿½ï¿½ï¿½Ú¸ï¿½MACDï¿½ï¿½ï¿½ï¿½
 		}
 		else if (MACDHistogram[i] >= 0 && lastWasNegative) {
-			// ½áÊøÁËÒ»¸ö¸ºMACDÇø¼ä£¬Óöµ½ÁËÕýMACD»òÁã£¨»òÕßµ½´ïÁËÐòÁÐÄ©Î²£©
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ã£¨ï¿½ï¿½ï¿½ßµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä©Î²ï¿½ï¿½
 			if (validIntervalFound) {
-				// Èç¹ûÖ®Ç°ÒÑ¾­ÕÒµ½ÁËÓÐÐ§µÄ¸ºMACDÇø¼ä£¬Ôò¸üÐÂ²¢·µ»Ø¸ÃÇø¼äµÄ×îÐ¡lowT10Öµ
+				// ï¿½ï¿½ï¿½Ö®Ç°ï¿½Ñ¾ï¿½ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½Â²ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡lowT10Öµ
 				lastMinLowWhenNegative = minLowInValidInterval;
 
-				// ¸ù¾ÝÂß¼­£¬ÎÒÃÇÖ»ÐèÒª¿´×îºóÒ»¶Î¸ºÇø¼ä£¨Èç¹û×îºóÒ»ÏîÊÇ¸ºµÄ£©¡£
-				// Èç¹û×îºóÒ»ÏîÊÇÕýµÄ£¬ÎÒÃÇÐèÒªºöÂÔËü£¬ÒòÎªËü²»ÊôÓÚÎÒÃÇÒªÕÒµÄ¸ºÇø¼ä¡£
-				// ÓÉÓÚÎÒÃÇ´ÓºóÏòÇ°±éÀú£¬²¢ÇÒÊ¹ÓÃÁËlastWasNegativeÀ´¸ú×Ù×´Ì¬£¬
-				// ËùÒÔÒ»µ©ÎÒÃÇÓöµ½µÚÒ»¸öÕýÖµ²¢ÍË³öÑ­»·£¬ÎÒÃÇ¾ÍÖªµÀÎÒÃÇÒÑ¾­´¦Àí¹ý×îºóÒ»¸öÓÐÐ§µÄ¸ºÇø¼äÁË¡£
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î¸ï¿½ï¿½ï¿½ï¿½ä£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ç¸ï¿½ï¿½Ä£ï¿½ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ÒµÄ¸ï¿½ï¿½ï¿½ï¿½ä¡£
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç´Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½lastWasNegativeï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½Ë³ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½Öªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½
 
-				break; // Í£Ö¹ËÑË÷£¬ÒòÎªÎÒÃÇÒÑ¾­ÕÒµ½ÁË×îºóÒ»¸öÓÐÐ§µÄ¸ºMACDÇø¼ä
+				break; // Í£Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ï¿½
 			}
-			// ÖØÖÃ×´Ì¬ÒÔÑ°ÕÒÏÂÒ»¸ö¸ºMACDÇø¼ä£¨µ«Êµ¼ÊÉÏ£¬ÓÉÓÚÎÒÃÇ´ÓºóÏòÇ°±éÀú£¬ÕâÀï²»»áÔÙ´Î½øÈëÕâ¸ö·ÖÖ§£©
+			// ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½Ñ°ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¨ï¿½ï¿½Êµï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç´Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï²»ï¿½ï¿½ï¿½Ù´Î½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö§ï¿½ï¿½
 			validIntervalFound = false;
 			lastWasNegative = false;
-			// ×¢Òâ£ºÎÒÃÇ²»ÐèÒª¸üÐÂminLowInValidInterval£¬ÒòÎªËüÖ»Ó¦¸ÃÔÚÓÐÐ§µÄ¸ºMACDÇø¼äÄÚ¸üÐÂ¡£
+			// ×¢ï¿½â£ºï¿½ï¿½ï¿½Ç²ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½minLowInValidIntervalï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ö»Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Â¡ï¿½
 		}
 		else if (lastWasNegative) {
-			// Èç¹ûµ±Ç°ÈÔÈ»´¦ÓÚ¸ºMACDÇø¼ä£¬Ôò¸üÐÂ¸ÃÇø¼äµÄ×îÐ¡lowT10Öµ
+			// ï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½È»ï¿½ï¿½ï¿½Ú¸ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½Â¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡lowT10Öµ
 			minLowInValidInterval = std::min(minLowInValidInterval, lowT10[i]);
 		}
-		// Èç¹ûµ±Ç°ÊÇÕýMACDÇÒÖ®Ç°Ã»ÓÐÓöµ½¹ýÓÐÐ§µÄ¸ºMACDÇø¼ä£¬Ôò¼ÌÐøËÑË÷£¨Õâ²¿·ÖÂß¼­ÓÉÉÏÃæµÄelse ifÒþÊ½´¦Àí£©
+		// ï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½Ö®Ç°Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½else ifï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	}
 
-	// ¼ì²éÊÇ·ñÕÒµ½ÁËÓÐÐ§µÄ¸ºMACDÇø¼ä¡£×¢Òâ£¬ÕâÀï²»Ó¦¸ÃÊ¹ÓÃstd::numeric_limits<double>::lowest()½øÐÐ¼ì²é£¬
-	// ÒòÎªlastMinLowWhenNegative±»³õÊ¼»¯Îªstd::numeric_limits<double>::max()£¬²¢ÇÒÎÒÃÇÆÚÍûÔÚÕÒµ½ÓÐÐ§Çø¼äÊ±Ëü»á±äÐ¡¡£
-	// Èç¹ûÑ­»·½áÊøºóËüÈÔÈ»ÊÇ×î´óÖµ£¬ÄÇÃ´ËµÃ÷Ã»ÓÐÕÒµ½ÓÐÐ§µÄ¸ºMACDÇø¼ä¡£
+	// ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ä¡£×¢ï¿½â£¬ï¿½ï¿½ï¿½ï²»Ó¦ï¿½ï¿½Ê¹ï¿½ï¿½std::numeric_limits<double>::lowest()ï¿½ï¿½ï¿½Ð¼ï¿½é£¬
+	// ï¿½ï¿½ÎªlastMinLowWhenNegativeï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Îªstd::numeric_limits<double>::max()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½
+	// ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½Ã´Ëµï¿½ï¿½Ã»ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ä¡£
 	if (lastMinLowWhenNegative == std::numeric_limits<double>::max()) {
-		return std::numeric_limits<double>::quiet_NaN(); // ·µ»ØÒ»¸ö±íÊ¾ÎÞÐ§µÄÖµ
+		return std::numeric_limits<double>::quiet_NaN(); // ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ð§ï¿½ï¿½Öµ
 	}
 
-	// Èç¹ûº¯ÊýÄÜ¹»Ö´ÐÐµ½ÕâÀï£¬ÄÇÃ´lastMinLowWhenNegativeÓ¦¸ÃÒÑ¾­±»¸üÐÂÎªÓÐÐ§µÄ¸ºMACDÇø¼äµÄ×îÐ¡lowT10Öµ¡£
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¹ï¿½Ö´ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï£¬ï¿½ï¿½Ã´lastMinLowWhenNegativeÓ¦ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ð§ï¿½Ä¸ï¿½MACDï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡lowT10Öµï¿½ï¿½
 	return lastMinLowWhenNegative;
 }
 
@@ -1475,7 +1495,7 @@ double MainWindow::processMACDlastMaxHighWhenPositive(const std::vector<double>&
 {
 	size_t minLength = std::min(highT10.size(), MACDHistogram.size());
 	if (minLength < 30) {
-		return std::numeric_limits<double>::quiet_NaN(); // Êý¾Ý²»×ã£¬·µ»ØÎÞÐ§Öµ
+		return std::numeric_limits<double>::quiet_NaN(); // ï¿½ï¿½ï¿½Ý²ï¿½ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§Öµ
 	}
 
 	double lastMaxHighWhenPositive = std::numeric_limits<double>::max();
@@ -1485,52 +1505,52 @@ double MainWindow::processMACDlastMaxHighWhenPositive(const std::vector<double>&
 
 	for (size_t i = minLength - 1; i >= 30; --i) {
 		if (MACDHistogram[i] > 0 && !lastWasPositive) {
-			// ¿ªÊ¼Ò»¸öÐÂµÄÕýMACDÇø¼ä
+			// ï¿½ï¿½Ê¼Ò»ï¿½ï¿½ï¿½Âµï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ï¿½
 			validIntervalFound = true;
 			maxHighInValidInterval = highT10[i];
-			lastWasPositive = true; // ¸üÐÂ×´Ì¬£¬±íÊ¾µ±Ç°´¦ÓÚÕýMACDÇø¼ä
+			lastWasPositive = true; // ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ï¿½
 		}
 		else if (MACDHistogram[i] <= 0 && lastWasPositive) {
-			// ½áÊøÁËÒ»¸öÕýMACDÇø¼ä£¬Óöµ½ÁË¸ºMACD»òÁã£¨»òÕßµ½´ïÁËÐòÁÐÄ©Î²£©
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ë¸ï¿½MACDï¿½ï¿½ï¿½ã£¨ï¿½ï¿½ï¿½ßµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä©Î²ï¿½ï¿½
 			if (validIntervalFound) {
-				// Èç¹ûÖ®Ç°ÒÑ¾­ÕÒµ½ÁËÓÐÐ§µÄÕýMACDÇø¼ä£¬Ôò¸üÐÂ²¢·µ»Ø¸ÃÇø¼äµÄ×î´óhighT10Öµ
+				// ï¿½ï¿½ï¿½Ö®Ç°ï¿½Ñ¾ï¿½ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½Â²ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½highT10Öµ
 				lastMaxHighWhenPositive = maxHighInValidInterval;
 
-				// ¸ù¾ÝÂß¼­£¬Èç¹û×îºóÒ»ÏîÊÇ¸ºµÄ£¬ÎÒÃÇÖ»ÐèÒª¿´×îºóÒ»¶ÎÕýÇø¼ä£»
-				// Èç¹û×îºóÒ»ÏîÊÇÕýµÄ£¬ÎÒÃÇÐèÒªºöÂÔ×îºóÒ»¶ÎÕýÇø¼ä£¬¿´Ç°Ò»¶Î¸ºÇø¼äÖ®Ç°µÄÕýÇø¼ä¡£
-				// ÓÉÓÚÎÒÃÇ´ÓºóÏòÇ°±éÀú£¬Ò»µ©ÕÒµ½ÓÐÐ§µÄÕýÇø¼ä²¢ÇÒºóÃæ¸ú×Å¸ºÇø¼ä£¨»òÁã£©£¬
-				// ÎÒÃÇ¾ÍÓ¦¸Ã¼ì²éÊÇ·ñÐèÒªÌø¹ý×îºóÒ»¶ÎÕýÇø¼ä£¨Èç¹û×îºóÒ»ÏîÊÇÕýµÄ£©¡£
-				// µ«ÓÉÓÚÎÒÃÇÒÑ¾­´ÓºóÏòÇ°±éÀú£¬ÇÒlastWasPositiveÒÑ¾­°ïÖúÎÒÃÇ¼ÇÂ¼ÁË×îºóÒ»¶ÎµÄ×´Ì¬£¬
-				// ËùÒÔÕâÀï²»ÐèÒª¶îÍâµÄÂß¼­À´Ìø¹ý×îºóÒ»¶ÎÕýÇø¼ä£¨ÒòÎªËüÒÑ¾­±»lastWasPositiveµÄ×´Ì¬ÒþÊ½µØ´¦ÀíÁË£©¡£
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ç¸ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä£»
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä£¬ï¿½ï¿½Ç°Ò»ï¿½Î¸ï¿½ï¿½ï¿½ï¿½ï¿½Ö®Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä¡£
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç´Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä²¢ï¿½Òºï¿½ï¿½ï¿½ï¿½ï¿½Å¸ï¿½ï¿½ï¿½ï¿½ä£¨ï¿½ï¿½ï¿½ã£©ï¿½ï¿½
+				// ï¿½ï¿½ï¿½Ç¾ï¿½Ó¦ï¿½Ã¼ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½lastWasPositiveï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¼ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Îµï¿½×´Ì¬ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï²»ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä£¨ï¿½ï¿½Îªï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½lastWasPositiveï¿½ï¿½×´Ì¬ï¿½ï¿½Ê½ï¿½Ø´ï¿½ï¿½ï¿½ï¿½Ë£ï¿½ï¿½ï¿½
 
-				// È»¶ø£¬ÎÒÃÇÐèÒªÒ»¸ö¶îÍâµÄ¼ì²éÀ´È·±£ÎÒÃÇ²»ÊÇÔÚ´¦ÀíÕû¸öÐòÁÐ¶¼ÊÇÕý»ò¸ºµÄÇé¿ö£¬
-				// ÔÚÕâÖÖÇé¿öÏÂ£¬lastMaxHighWhenPositive¿ÉÄÜ»¹Ã»ÓÐ±»¸üÐÂÎªÓÐÐ§µÄÖµ¡£
-				// µ«ÓÉÓÚÎÒÃÇÒÑ¾­´ÓºóÏòÇ°±éÀú£¬²¢ÇÒÊ¹ÓÃÁËlastWasPositiveÀ´¸ú×Ù×´Ì¬£¬
-				// ËùÒÔÒ»µ©ÎÒÃÇÓöµ½µÚÒ»¸ö¸ºÖµ²¢ÍË³öÑ­»·£¬ÎÒÃÇ¾ÍÖªµÀÎÒÃÇÒÑ¾­´¦Àí¹ý×îºóÒ»¸öÓÐÐ§µÄÕýÇø¼äÁË¡£
+				// È»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÒªÒ»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½ï¿½Ç²ï¿½ï¿½ï¿½ï¿½Ú´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò¸ºµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â£ï¿½lastMaxHighWhenPositiveï¿½ï¿½ï¿½Ü»ï¿½Ã»ï¿½Ð±ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ð§ï¿½ï¿½Öµï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½lastWasPositiveï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½
+				// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½Ë³ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½Öªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¡ï¿½
 
-				// Òò´Ë£¬ÕâÀïµÄbreak²»ÊÇ±ØÐèµÄ£¬µ«ÎªÁËÇåÎúÆð¼û£¬ÎÒ»¹ÊÇ±£ÁôÁËËü£¬²¢Ìí¼ÓÁË×¢ÊÍ¡£
-				// ÔÚÕâ¸öÌØ¶¨µÄÊµÏÖÖÐ£¬ËüÊµ¼ÊÉÏ»áÔÚµÚÒ»´ÎÓöµ½¸ºMACDÊ±´¥·¢£¬´Ó¶ø½áÊøÑ­»·¡£
-				break; // Í£Ö¹ËÑË÷£¬ÒòÎªÎÒÃÇÒÑ¾­ÕÒµ½ÁË×îºóÒ»¸öÓÐÐ§µÄÕýMACDÇø¼ä
+				// ï¿½ï¿½Ë£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½breakï¿½ï¿½ï¿½Ç±ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Ç±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×¢ï¿½Í¡ï¿½
+				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¶ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½Ï»ï¿½ï¿½Úµï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½MACDÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¶ï¿½ï¿½ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½ï¿½ï¿½
+				break; // Í£Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ï¿½
 			}
-			// ÖØÖÃ×´Ì¬ÒÔÑ°ÕÒÏÂÒ»¸öÕýMACDÇø¼ä£¨µ«Êµ¼ÊÉÏ£¬ÓÉÓÚÎÒÃÇ´ÓºóÏòÇ°±éÀú£¬ÕâÀï²»»áÔÙ´Î½øÈëÕâ¸ö·ÖÖ§£©
+			// ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½Ñ°ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¨ï¿½ï¿½Êµï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç´Óºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï²»ï¿½ï¿½ï¿½Ù´Î½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö§ï¿½ï¿½
 			validIntervalFound = false;
 			lastWasPositive = false;
-			// ×¢Òâ£ºÎÒÃÇ²»ÐèÒª¸üÐÂmaxHighInValidInterval£¬ÒòÎªËüÖ»Ó¦¸ÃÔÚÓÐÐ§µÄÕýMACDÇø¼äÄÚ¸üÐÂ¡£
+			// ×¢ï¿½â£ºï¿½ï¿½ï¿½Ç²ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½maxHighInValidIntervalï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ö»Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Â¡ï¿½
 		}
 		else if (lastWasPositive) {
-			// Èç¹ûµ±Ç°ÈÔÈ»´¦ÓÚÕýMACDÇø¼ä£¬Ôò¸üÐÂ¸ÃÇø¼äµÄ×î´óhighT10Öµ
+			// ï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½Â¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½highT10Öµ
 			maxHighInValidInterval = std::max(maxHighInValidInterval, highT10[i]);
 		}
-		// Èç¹ûµ±Ç°ÊÇ¸ºMACDÇÒÖ®Ç°Ã»ÓÐÓöµ½¹ýÓÐÐ§µÄÕýMACDÇø¼ä£¬Ôò¼ÌÐøËÑË÷£¨Õâ²¿·ÖÂß¼­ÓÉÉÏÃæµÄelse ifÒþÊ½´¦Àí£©
+		// ï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½Ç¸ï¿½MACDï¿½ï¿½Ö®Ç°Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½else ifï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	}
 
-	// Èç¹ûÃ»ÓÐÕÒµ½ÓÐÐ§µÄÕýMACDÇø¼ä£¨¿ÉÄÜÊÇÓÉÓÚÊý¾Ý²»×ã¡¢Õû¸öÐòÁÐ¶¼ÊÇ¸º»òÕýµÈÆäËûÇé¿ö£©£¬
-	// ÔòlastMaxHighWhenPositive½«±£³ÖÎª³õÊ¼»¯Öµ£¨×îµÍdoubleÖµ£©£¬ÎÒÃÇÐèÒª·µ»ØÒ»¸ö±íÊ¾ÎÞÐ§µÄÖµ¡£
+	// ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACDï¿½ï¿½ï¿½ä£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý²ï¿½ï¿½ã¡¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½Ç¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	// ï¿½ï¿½lastMaxHighWhenPositiveï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ê¼ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½doubleÖµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ð§ï¿½ï¿½Öµï¿½ï¿½
 	if (lastMaxHighWhenPositive == std::numeric_limits<double>::lowest()) {
-		return std::numeric_limits<double>::quiet_NaN(); // ·µ»ØÒ»¸ö±íÊ¾ÎÞÐ§µÄÖµ
+		return std::numeric_limits<double>::quiet_NaN(); // ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ð§ï¿½ï¿½Öµ
 	}
 
-	// Èç¹ûº¯ÊýÄÜ¹»Ö´ÐÐµ½Õâ???£¬ÄÇ??lastMaxHighWhenPositive???¸ÃÒÑ??????¸üÐÂÎªÓÐÐ§µÄÕýMACD???¼äµÄ×î´óhighT10Öµ¡£
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¹ï¿½Ö´ï¿½Ðµï¿½ï¿½ï¿½???ï¿½ï¿½ï¿½ï¿½??lastMaxHighWhenPositive???ï¿½ï¿½ï¿½ï¿½??????ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½MACD???ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½highT10Öµï¿½ï¿½
 	return lastMaxHighWhenPositive;
 }
 
@@ -1539,27 +1559,27 @@ DataRecord MainWindow::parseLineForCurrentPrice(const string& line)
 	DataRecord record;
 	stringstream ss(line);
 	string field;
-	int fieldIndex = 0; // ÓÃÓÚ¸ú×Ùµ±Ç°×Ö¶ÎµÄË÷Òý
+	int fieldIndex = 0; // ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Ùµï¿½Ç°ï¿½Ö¶Îµï¿½ï¿½ï¿½ï¿½ï¿½
 
-	// °´¶ººÅ·Ö¸ô×Ö¶Î²¢½âÎö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Å·Ö¸ï¿½ï¿½Ö¶Î²ï¿½ï¿½ï¿½ï¿½ï¿½
 	while (getline(ss, field, '\t')) {
 		switch (fieldIndex) {
-		case 1: // ¼ÙÉèÊ±¼äÊÇµÚ¶þ¸ö×Ö¶Î£¨Ë÷Òý´Ó0¿ªÊ¼£¬ËùÒÔ1ÊÇµÚ¶þ¸ö£©
+		case 1: // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ÇµÚ¶ï¿½ï¿½ï¿½ï¿½Ö¶Î£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ÇµÚ¶ï¿½ï¿½ï¿½ï¿½ï¿½
 			record.time = field;
 			break;
-		case 2: // ¼ÙÉèÏÖ¼ÛÊÇµÚÈý¸ö×Ö¶Î
-			record.currentPrice = stod(field); // ½«×Ö·û´®×ª»»Îª double
+		case 2: // ï¿½ï¿½ï¿½ï¿½ï¿½Ö¼ï¿½ï¿½Çµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½
+			record.currentPrice = stod(field); // ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½×ªï¿½ï¿½Îª double
 			break;
-			// Èç¹ûÐèÒª½âÎö¸ü¶à×Ö¶Î£¬¿ÉÒÔÔÚÕâÀïÌí¼Ó¸ü¶àµÄ case
+			// ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Î£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¸ï¿½ï¿½ï¿½ï¿½ case
 		default:
-			// ºöÂÔÆäËû×Ö¶Î
+			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½
 			break;
 		}
 		fieldIndex++;
 	}
 
-	// ÔÚÊµ¼ÊÓ¦ÓÃÖÐ£¬Ó¦¸ÃÌí¼Ó´íÎó´¦ÀíÂß¼­£¬±ÈÈç¼ì²éÊÇ·ñ³É¹¦½âÎöÁËÊ±¼äºÍ¼Û¸ñ
-	// ÕâÀïÎªÁË¼ò½àÊ¡ÂÔÁË´íÎó´¦Àí
+	// ï¿½ï¿½Êµï¿½ï¿½Ó¦ï¿½ï¿½ï¿½Ð£ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½Ó´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Í¼Û¸ï¿½
+	// ï¿½ï¿½ï¿½ï¿½Îªï¿½Ë¼ï¿½ï¿½Ê¡ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½ï¿½ï¿½
 
 	return record;
 }
@@ -1575,16 +1595,16 @@ vector<DataRecord> MainWindow::readDataFromFileCurrentPrice(const string& filena
 		return records;
 	}
 
-	// ¶ÁÈ¡²¢¶ªÆúµÚÒ»ÐÐ£¨¼ÙÉèµÚÒ»ÐÐÊÇ²»ÐèÒªµÄÊý¾Ý£©
+	// ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ç²ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Ý£ï¿½
 	getline(file, line);
 
-	// ¶ÁÈ¡Ê£ÓàµÄÐÐ²¢½âÎö
+	// ï¿½ï¿½È¡Ê£ï¿½ï¿½ï¿½ï¿½Ð²ï¿½ï¿½ï¿½ï¿½ï¿½
 	while (getline(file, line)) {
 		records.push_back(parseLineForCurrentPrice(line));
 	}
 
-	// ÎÄ¼þ»áÔÚ ifstream ¶ÔÏóÎö¹¹Ê±×Ô¶¯¹Ø±Õ£¬ËùÒÔÕâÀï²»ÐèÒªÏÔÊ½µ÷ÓÃ file.close()
-	// µ«Èç¹ûÄúÏëÔÚÖ®ºóÁ¢¼´ÖØÓÃ file ¶ÔÏó£¬ÔòÓ¦¸ÃÏÔÊ½¹Ø±ÕËü
+	// ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ ifstream ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ô¶ï¿½ï¿½Ø±Õ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï²»ï¿½ï¿½Òªï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ file.close()
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ file ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½Ê½ï¿½Ø±ï¿½ï¿½ï¿½
 
 	return records;
 }
@@ -1596,11 +1616,11 @@ int MainWindow::timeToMinutesSince1800(const std::string& timeStr)
 	std::istringstream ss(timeStr);
 	ss >> hours >> colon1 >> minutes >> colon2 >> seconds;
 
-	// ÅÐ¶ÏÊÇ·ñÒÑ¹ýÎçÒ¹£¨¼´´ÎÈÕÊ±¼äÓ¦ÊÓÎªÇ°Ò»ÈÕµÄÊ±¼äÑÓÐø£©
+	// ï¿½Ð¶ï¿½ï¿½Ç·ï¿½ï¿½Ñ¹ï¿½ï¿½ï¿½Ò¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ó¦ï¿½ï¿½ÎªÇ°Ò»ï¿½Õµï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	bool isNextDay = hours < 18;
-	int baseHours = isNextDay ? 30 + hours : hours - 18; // 30´ú±í´Ó00:00ÖÁ18:00µÄÐ¡Ê±Êý£¨ÓÃÓÚ´ÎÈÕÊ±¼ä×ª»»£©
+	int baseHours = isNextDay ? 30 + hours : hours - 18; // 30ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½00:00ï¿½ï¿½18:00ï¿½ï¿½Ð¡Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú´ï¿½ï¿½ï¿½Ê±ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½
 
-	return baseHours * 60 + minutes; // ·µ»Ø×Ô18:00ÆðµÄ·ÖÖÓÊý
+	return baseHours * 60 + minutes; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½18:00ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½
 }
 
  bool MainWindow::customTimeCompare(const std::string& a, const std::string& b)
@@ -1610,33 +1630,33 @@ int MainWindow::timeToMinutesSince1800(const std::string& timeStr)
 
  bool MainWindow::compareOHLCVIntervals(const std::pair<std::string, std::tuple<double, double, double, double>>& a, const std::pair<std::string, std::tuple<double, double, double, double>>& b)
  {
-	 // ½«×Ö·û´®×ª»»Îª·ÖÖÓÊý
+	 // ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½×ªï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	 int minutesA = std::stoi(a.first);
 	 int minutesB = std::stoi(b.first);
 
-	 // ¿¼ÂÇ¿çÌìÇé¿ö£¬½«·ÖÖÓÊý×ª»»Îª´Óµ±Ìì 21:00 ¿ªÊ¼µÄÍ³Ò»±íÊ¾
+	 // ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½Îªï¿½Óµï¿½ï¿½ï¿½ 21:00 ï¿½ï¿½Ê¼ï¿½ï¿½Í³Ò»ï¿½ï¿½Ê¾
 	 std::string timeA = minutesToTimeString(minutesA);
 	 std::string timeB = minutesToTimeString(minutesB);
 
-	 // ±È½ÏÊ±¼ä×Ö·û´®£¨Êµ¼ÊÉÏÊÇ°´ÕÕ·ÖÖÓÊýÅÅÐò£©
+	 // ï¿½È½ï¿½Ê±ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	 return timeA < timeB;
  }
 
  string MainWindow::minutesToTimeString(int minutes)
  {
-	 int hours = (minutes / 60) % 24; // Ð¡Ê±£¨¿¼ÂÇ¿çÌì£©
-	 int mins = minutes % 60; // ·ÖÖÓ
+	 int hours = (minutes / 60) % 24; // Ð¡Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ì£©
+	 int mins = minutes % 60; // ï¿½ï¿½ï¿½ï¿½
 	 char buffer[10];
 	 if (hours == 0) {
-		 // ÌØÊâ´¦Àí 21:00-23:59 µÄÇé¿ö£¬Ö±½Ó·µ»Ø·ÖÖÓÊý£¨Èç "2100", "2103", ...£©
+		 // ï¿½ï¿½ï¿½â´¦ï¿½ï¿½ 21:00-23:59 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö±ï¿½Ó·ï¿½ï¿½Ø·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ "2100", "2103", ...ï¿½ï¿½
 		 sprintf(buffer, "%02d%02d", 21, mins);
 	 }
 	 else if (hours < 3) {
-		 // ´ÎÈÕ 00:00-01:59 µÄÇé¿ö£¬×ª»»Îª "´ÎÈÕ·ÖÖÓÊý"£¨Èç "0000", "0003", ...£©
-		 sprintf(buffer, "%02d%02d", hours * 60 + 21 * 60, mins); // ×¢ÒâÕâÀï¼ÓÁË 21*60 À´±íÊ¾´ÎÈÕ
+		 // ï¿½ï¿½ï¿½ï¿½ 00:00-01:59 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½Îª "ï¿½ï¿½ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½"ï¿½ï¿½ï¿½ï¿½ "0000", "0003", ...ï¿½ï¿½
+		 sprintf(buffer, "%02d%02d", hours * 60 + 21 * 60, mins); // ×¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 21*60 ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 	 }
 	 else {
-		 // ÆäËûÇé¿ö£¨ÀíÂÛÉÏ²»Ó¦¸Ã³öÏÖ£¬ÒòÎªÖ»¿¼ÂÇ´Ó 21:00 ¿ªÊ¼µÄ 3 ·ÖÖÓÇø¼ä£©
+		 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï²ï¿½Ó¦ï¿½Ã³ï¿½ï¿½Ö£ï¿½ï¿½ï¿½ÎªÖ»ï¿½ï¿½ï¿½Ç´ï¿½ 21:00 ï¿½ï¿½Ê¼ï¿½ï¿½ 3 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä£©
 		 sprintf(buffer, "ERROR");
 	 }
 	 return std::string(buffer);
@@ -1644,15 +1664,15 @@ int MainWindow::timeToMinutesSince1800(const std::string& timeStr)
 
  bool MainWindow::compareIntervals(const std::pair<std::string, std::tuple<double, double, double, double>>& a, const std::pair<std::string, std::tuple<double, double, double, double>>& b)
  {
-	 // ½«×Ö·û´®×ª»»Îª·ÖÖÓÊý
+	 // ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½×ªï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	 int minutesA = std::stoi(a.first);
 	 int minutesB = std::stoi(b.first);
 
-	 // ¿¼ÂÇ¿çÌìÇé¿ö£¬½«·ÖÖÓÊý×ª»»Îª´Óµ±Ìì 21:00 ¿ªÊ¼µÄÍ³Ò»±íÊ¾
+	 // ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½Îªï¿½Óµï¿½ï¿½ï¿½ 21:00 ï¿½ï¿½Ê¼ï¿½ï¿½Í³Ò»ï¿½ï¿½Ê¾
 	 std::string timeA = minutesToTimeString(minutesA);
 	 std::string timeB = minutesToTimeString(minutesB);
 
-	 // ±È½ÏÊ±¼ä×Ö·û´®£¨Êµ¼ÊÉÏÊÇ°´ÕÕ·ÖÖÓÊýÅÅÐò£©
+	 // ï¿½È½ï¿½Ê±ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	 return timeA < timeB;
  }
 
@@ -1670,7 +1690,7 @@ void MainWindow::on_pushButton_PlotKline_2_clicked()
 	QVector<DataPoint> dataPoints;
 	int numDataPoints = 30;
 
-	// Ä£ÄâKÏßÊý¾Ý
+	// Ä£ï¿½ï¿½Kï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	QDateTime dateTime = QDateTime::currentDateTime();
 	for (int i = 0; i < numDataPoints; ++i) {
 		double open = qrand() % 100 + 100;
@@ -1682,10 +1702,10 @@ void MainWindow::on_pushButton_PlotKline_2_clicked()
 		dateTime = dateTime.addDays(1);
 	}
 
-	// ½«Êý¾Ýµã±£´æµ½³ÉÔ±±äÁ¿ÖÐ£¬ÒÔ±ã paintEvent ¿ÉÒÔ·ÃÎÊËüÃÇ
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Ýµã±£ï¿½æµ½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½Ô±ï¿½ paintEvent ï¿½ï¿½ï¿½Ô·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //	dataPoints = localDataPoints;
 
-	// ´¥·¢ÖØ»æ
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Ø»ï¿½
 	update();
 
 
@@ -1705,7 +1725,7 @@ void MainWindow::ReceiveWKFastRtn(QString WKWTTick)
 	if (strlist.size() < 9) {
 		return;
 	}
-	// OnRspQryOrder Ä¿Ç°Í¨¹ý sendDataWKFastRtn »Ø´«£¬ÕâÀï¸´ÓÃ ReceiveWT ¸üÐÂ tableWT_2
+	// OnRspQryOrder Ä¿Ç°Í¨ï¿½ï¿½ sendDataWKFastRtn ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¸´ï¿½ï¿½ ReceiveWT ï¿½ï¿½ï¿½ï¿½ tableWT_2
 	ReceiveWT(strlist.mid(0, 9).join(","));
 }
 
@@ -1745,7 +1765,7 @@ void MainWindow::on_pushButton_32_clicked()
 
 	}
 
-	// µã»÷µÇÂ¼¿ØÖÆ£¬ ÔÚ8µã55·ÖºÍÍíÉÏ20µã55·Ö·Ö±ðµã»÷Ò»ÏÂ µÇÂ¼ 
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½Æ£ï¿½ ï¿½ï¿½8ï¿½ï¿½55ï¿½Öºï¿½ï¿½ï¿½ï¿½ï¿½20ï¿½ï¿½55ï¿½Ö·Ö±ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ ï¿½ï¿½Â¼ 
 
 	TimeBar2 = (TimeNum == 85500 || TimeNum == 102500 || TimeNum == 125500 || TimeNum == 205500 || TimeNum == 210500 || TimeNum == 110500);
 
@@ -1765,7 +1785,7 @@ void MainWindow::on_pushButton_32_clicked()
 		ui->lineEdit_Time_2->setText("click");
 
 		//ui->pushButton_4->click();
-		//ui->pushButton_7->click();  // ÐèÒª¶ÔÎ¯ÍÐ²éÑ¯µã»÷Ò»ÏÂ£¬ ·ÀÖ¹³·µ¥³·²»ÁË£¨pushButton_7 ÔÚ UI ÖÐ²»´æÔÚ£©
+		//ui->pushButton_7->click();  // ï¿½ï¿½Òªï¿½ï¿½Î¯ï¿½Ð²ï¿½Ñ¯ï¿½ï¿½ï¿½Ò»ï¿½Â£ï¿½ ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë£ï¿½pushButton_7 ï¿½ï¿½ UI ï¿½Ð²ï¿½ï¿½ï¿½ï¿½Ú£ï¿½
 
 	}
 
@@ -1773,42 +1793,42 @@ void MainWindow::on_pushButton_32_clicked()
 
 }
 
-// ÍøÂç×´Ì¬¸üÐÂº¯Êý
+// ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½Âºï¿½ï¿½ï¿½
 void MainWindow::updateNetworkStatus(bool connected)
 {
 	if (connected)
 	{
 		QString ShowStr = "";
-		ShowStr = QString::fromLocal8Bit("ÍøÂçÕý³£");
+		ShowStr = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		ui->lineEdit_28->setText(ShowStr);
 		TradeLogger::instance().logSystem("Network status changed: connected.");
 		if (m_wasDisconnected) {
-			notifyMonitorAlert(QString::fromLocal8Bit("ÖØÁ¬³É¹¦"), QString::fromLocal8Bit("½»Ò×ÍøÂçÖØÁ¬³É¹¦"), false);
+			notifyMonitorAlert(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½"), QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½"), false);
 			m_wasDisconnected = false;
 		}
 		else {
-			notifyMonitorAlert(QString::fromLocal8Bit("Á¬½Ó³É¹¦"), QString::fromLocal8Bit("½»Ò×ÍøÂçÁ¬½Ó³É¹¦"), false);
+			notifyMonitorAlert(QString::fromLocal8Bit("ï¿½ï¿½ï¿½Ó³É¹ï¿½"), QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó³É¹ï¿½"), false);
 		}
 	}
 	else
 	{
 		QString ShowStr = "";
-		ShowStr = QString::fromLocal8Bit("¶ÏÍø");
+		ShowStr = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 		ui->lineEdit_28->setText(ShowStr);
 		TradeLogger::instance().logError("Network status changed: disconnected.");
 		m_wasDisconnected = true;
-		notifyMonitorAlert(QString::fromLocal8Bit("¶Ï¿ªÁ¬½Ó"), QString::fromLocal8Bit("½»Ò×ÍøÂç¶Ï¿ª"), true);
+		notifyMonitorAlert(QString::fromLocal8Bit("ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½ï¿½"), QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½"), true);
 	}
 }
 
 void MainWindow::ReceiveOrderInsertRsp(QString msg)
 {
-	// ÕâÀï¸´ÓÃ lineEdit_29£ºÓÃÓÚÕ¹Ê¾¹ñÌ¨¶Ô¡°ÏÂµ¥/±¨µ¥²åÈë¡±µÄ³É¹¦/Ê§°Ü»Ø±¨¡£
-	// ÈôÄãÏ£Íûµ¥¶ÀÁôÒ»¿éUI¸ø¡°´íÎó»Ø±¨¡±£¬ÎÒÃÇ¿ÉÒÔºóÐøÔÙÔÚ mainwindow.ui ÉÏÀ©Õ¹¿Ø¼þ¡£
+	// ï¿½ï¿½ï¿½ï¸´ï¿½ï¿½ lineEdit_29ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¹Ê¾ï¿½ï¿½Ì¨ï¿½Ô¡ï¿½ï¿½Âµï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë¡±ï¿½Ä³É¹ï¿½/Ê§ï¿½Ü»Ø±ï¿½ï¿½ï¿½
+	// ï¿½ï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½UIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½Ôºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ mainwindow.ui ï¿½ï¿½ï¿½ï¿½Õ¹ï¿½Ø¼ï¿½ï¿½ï¿½
 	ui->lineEdit_29->setText(msg);
 }
 
-// ²âÊÔ¶ÏÍø°´Å¥ - ÇÐ»»ÏÔÊ¾ÍøÂç×´Ì¬
+// ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½Å¥ - ï¿½Ð»ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½×´Ì¬
 void MainWindow::on_pushButton_TestNetwork_clicked()
 {
 	static bool isNetworkNormal = true;
@@ -1817,25 +1837,25 @@ void MainWindow::on_pushButton_TestNetwork_clicked()
 	if (isNetworkNormal)
 	{
 		QString ShowStr = "";
-		ShowStr = QString::fromLocal8Bit("ÍøÂçÕý³£");
+		ShowStr = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		ui->lineEdit_28->setText(ShowStr);
 		TradeLogger::instance().logMonitor("Manual network test: set normal.");
 	}
 	else
 	{
 		QString ShowStr = "";
-		ShowStr = QString::fromLocal8Bit("¶ÏÍø");
+		ShowStr = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½");
 		ui->lineEdit_28->setText(ShowStr);
 		TradeLogger::instance().logMonitor("Manual network test: set disconnected.");
 	}
 }
 
-// temp1-temp5 °´Å¥µã»÷ÊÂ¼þ´¦Àíº¯Êý
+// temp1-temp5 ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 void MainWindow::on_pushButton_temp1_clicked()
 {
 	refreshMonitorCountersUi();
 	const int threshold = getOrderAlertThreshold();
-	const QString summary = QString::fromLocal8Bit("±¨µ¥Í³¼Æ£ºµ±Ç°=%1£¬ãÐÖµ=%2")
+	const QString summary = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½Í³ï¿½Æ£ï¿½ï¿½ï¿½Ç°=%1ï¿½ï¿½ï¿½ï¿½Öµ=%2")
 		.arg(m_orderCount).arg(threshold);
 	ui->lineEdit_29->setText(summary);
 	TradeLogger::instance().logMonitor("Manual check order stats: " + summary);
@@ -1845,7 +1865,7 @@ void MainWindow::on_pushButton_temp2_clicked()
 {
 	refreshMonitorCountersUi();
 	const int threshold = getCancelAlertThreshold();
-	const QString summary = QString::fromLocal8Bit("³·µ¥Í³¼Æ£ºµ±Ç°=%1£¬ãÐÖµ=%2")
+	const QString summary = QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½Í³ï¿½Æ£ï¿½ï¿½ï¿½Ç°=%1ï¿½ï¿½ï¿½ï¿½Öµ=%2")
 		.arg(m_cancelCount).arg(threshold);
 	ui->lineEdit_29->setText(summary);
 	TradeLogger::instance().logMonitor("Manual check cancel stats: " + summary);
@@ -1853,49 +1873,49 @@ void MainWindow::on_pushButton_temp2_clicked()
 
 void MainWindow::on_pushButton_temp3_clicked()
 {
-	// Ö»¡°ÖÆÔì¡±×Ê½ð²»×ã³¡¾°£¬¾ßÌå¾Üµ¥Ô­ÒòÓÉ¹ñÌ¨·µ»Ø£¨²»×ö±¾µØÀ¹½Ø£©¡£
+	// Ö»ï¿½ï¿½ï¿½ï¿½ï¿½ì¡±ï¿½Ê½ï¿½ï¿½ã³¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Üµï¿½Ô­ï¿½ï¿½ï¿½É¹ï¿½Ì¨ï¿½ï¿½ï¿½Ø£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø£ï¿½ï¿½ï¿½
 	ui->LotsNum->setText("999999");
-	ui->lineEdit_29->setText(QString::fromLocal8Bit("ÒÑÉèÖÃ£º×Ê½ð²»×ã³¡¾°£¬µã»÷ÏÂµ¥"));
+	ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½Ê½ï¿½ï¿½ã³¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½"));
 	TradeLogger::instance().logMonitor("Temp3 set: insufficient funds scenario (lots=999999).");
 }
 
 void MainWindow::on_pushButton_temp4_clicked()
 {
-	// Ö»¡°ÖÆÔì¡±³Ö²Ö²»×ã³¡¾°£ºÑ¡ÔñÆ½²Ö·½Ïò²¢°ÑÊÖÊý·Å´ó£¬ÓÉ¹ñÌ¨À¹½Ø·µ»Ø¡£
-	// ×¢Òâ£ºindex µÄº¬ÒåÔÚ on_pushButton_3_clicked() Àï¶¨Òå£¬1 ¶ÔÓ¦ "pd"£¨ÆÕÍ¨¶àÍ·Æ½²Ö£©¡£
+	// Ö»ï¿½ï¿½ï¿½ï¿½ï¿½ì¡±ï¿½Ö²Ö²ï¿½ï¿½ã³¡ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Æ½ï¿½Ö·ï¿½ï¿½ò²¢°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å´ï¿½ï¿½É¹ï¿½Ì¨ï¿½ï¿½ï¿½Ø·ï¿½ï¿½Ø¡ï¿½
+	// ×¢ï¿½â£ºindex ï¿½Äºï¿½ï¿½ï¿½ï¿½ï¿½ on_pushButton_3_clicked() ï¿½ï¶¨ï¿½å£¬1 ï¿½ï¿½Ó¦ "pd"ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½Í·Æ½ï¿½Ö£ï¿½ï¿½ï¿½
 	ui->comboBoxxd->setCurrentIndex(1);
 	ui->LotsNum->setText("999999");
-	ui->lineEdit_29->setText(QString::fromLocal8Bit("ÒÑÉèÖÃ£º³Ö²Ö²»×ã³¡¾°£¬µã»÷ÏÂµ¥"));
+	ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½Ö²Ö²ï¿½ï¿½ã³¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½"));
 	TradeLogger::instance().logMonitor("Temp4 set: insufficient position scenario (offset pd, lots=999999).");
 }
 
 void MainWindow::on_pushButton_temp5_clicked()
 {
-	// ÊÐ³¡×´Ì¬´íÎóÍ¨³£È¡¾öÓÚ¡°ÊÇ·ñ´¦ÓÚ¿É½»Ò×Ê±¶Î/ºÏÔ¼ÊÇ·ñ¿É½»Ò×¡±¡£
-	// ²»×ö±¾µØÀ¹½Ø£ºÇëÔÚ·Ç½»Ò×Ê±¼äµã»÷ÏÂµ¥£¬ÈÃ¹ñÌ¨·µ»Ø´íÎó¡£
-	ui->lineEdit_29->setText(QString::fromLocal8Bit("ÇëÔÚ·Ç½»Ò×Ê±¼äµã»÷ÏÂµ¥£º´¥·¢ÊÐ³¡×´Ì¬´íÎó£¨ÓÉ¹ñÌ¨À¹½Ø£©"));
+	// ï¿½Ð³ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½È¡ï¿½ï¿½ï¿½Ú¡ï¿½ï¿½Ç·ï¿½ï¿½Ú¿É½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½/ï¿½ï¿½Ô¼ï¿½Ç·ï¿½É½ï¿½ï¿½×¡ï¿½ï¿½ï¿½
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø£ï¿½ï¿½ï¿½ï¿½Ú·Ç½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½ï¿½ï¿½ï¿½Ã¹ï¿½Ì¨ï¿½ï¿½ï¿½Ø´ï¿½ï¿½ï¿½
+	ui->lineEdit_29->setText(QString::fromLocal8Bit("ï¿½ï¿½ï¿½Ú·Ç½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð³ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½Ì¨ï¿½ï¿½ï¿½Ø£ï¿½"));
 	TradeLogger::instance().logMonitor("Temp5 hint: market status error should be caused by trading time.");
 }
 
 void MainWindow::on_pushButton_temp6_clicked()
 {
-	QMessageBox::information(this, QString::fromLocal8Bit("ÌáÊ¾"), QString::fromLocal8Bit("¾Ü¾ø±¨µ¥"));
+	QMessageBox::information(this, QString::fromLocal8Bit("ï¿½ï¿½Ê¾"), QString::fromLocal8Bit("ï¿½Ü¾ï¿½ï¿½ï¿½ï¿½ï¿½"));
 }
 
 void MainWindow::on_pushButton_temp7_clicked()
 {
-	QMessageBox::information(this, QString::fromLocal8Bit("ÌáÊ¾"), QString::fromLocal8Bit("ÔÝÍ£½»Ò×"));
+	QMessageBox::information(this, QString::fromLocal8Bit("ï¿½ï¿½Ê¾"), QString::fromLocal8Bit("ï¿½ï¿½Í£ï¿½ï¿½ï¿½ï¿½"));
 }
 
 void MainWindow::on_pushButton_testEmail_clicked()
 {
 	TradeLogger::instance().logMonitor("UI test-email button clicked.");
-	const QString title = QString::fromLocal8Bit("CTP ²âÊÔÓÊ¼þ");
-	const QString body = QString::fromLocal8Bit("[%1] ´ËÎªÊÖ¶¯²âÊÔ£¬ÇëÈ·ÈÏÊÕ¼þÏä¡£")
+	const QString title = QString::fromLocal8Bit("CTP ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½");
+	const QString body = QString::fromLocal8Bit("[%1] ï¿½ï¿½Îªï¿½Ö¶ï¿½ï¿½ï¿½ï¿½Ô£ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ä¡£")
 		.arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss")));
 	trySendEmailAlert(title, body);
-	QMessageBox::information(this, QString::fromLocal8Bit("ÌáÊ¾"),
-		QString::fromLocal8Bit("ÒÑ³¢ÊÔ·¢ËÍ²âÊÔÓÊ¼þ£¬Çë²é¿´ÈÕÖ¾ÓëÊÕ¼þÏä¡£ÈôÎ´ÅäÖÃ»·¾³±äÁ¿£¬½ö»á¼ÇÂ¼¡°ÒÑÌø¹ý¡±¡£"));
+	QMessageBox::information(this, QString::fromLocal8Bit("ï¿½ï¿½Ê¾"),
+		QString::fromLocal8Bit("ï¿½Ñ³ï¿½ï¿½Ô·ï¿½ï¿½Í²ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½é¿´ï¿½ï¿½Ö¾ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ä¡£ï¿½ï¿½Î´ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"));
 }
 
 

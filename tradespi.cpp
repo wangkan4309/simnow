@@ -2,14 +2,14 @@
 #include "trade_logger.h"
 #include <stdio.h>
 #include <QDebug>
-
+#include "env.h"    
 static QString DecodeRspErrorMsg(const char* msg)
 {
     if (msg == nullptr) {
         return QString();
     }
     const QString utf8 = QString::fromUtf8(msg);
-    // ÓÅÏÈ UTF-8£»Èô³öÏÖÌæ»»×Ö·ûÔÙ»ØÍË±¾µØ±àÂë
+    // ï¿½ï¿½ï¿½ï¿½ UTF-8ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ»»ï¿½Ö·ï¿½ï¿½Ù»ï¿½ï¿½Ë±ï¿½ï¿½Ø±ï¿½ï¿½ï¿½
     if (!utf8.contains(QChar::ReplacementCharacter)) {
         return utf8;
     }
@@ -34,7 +34,7 @@ QString Hyarray[3000][4];
 int k;
 void CTraderSpi::OnFrontConnected()
 {
-    cout << "½»Ò×½¨Á¢ÍøÂçÁ¬½Ó³É¹¦" << endl;
+    cout << "ï¿½ï¿½ï¿½×½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó³É¹ï¿½" << endl;
     TradeLogger::instance().logSystem("Trader front connected.");
     Status = LSConnected;
     foreach(CThostFtdcTraderSpi* traderSpi, m_SpiList)
@@ -43,16 +43,16 @@ void CTraderSpi::OnFrontConnected()
     }
     qDebug("</OnFrontConnected>\n");
     
-    // ·¢ËÍÍøÂçÁ¬½Ó×´Ì¬ÐÅºÅ
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½Åºï¿½
     Q_EMIT networkStatusChanged(true);
 
     CThostFtdcReqAuthenticateField req;
     memset(&req, 0, sizeof(req));
 
-    strcpy(req.BrokerID, "9999");
-    strcpy(req.UserID, "094287");
-    strcpy(req.AuthCode, "0000000000000000"); //16¸ö0
-    strcpy(req.AppID, "simnow_client_test");
+    strcpy(req.BrokerID, env.get("BrokerID"));
+    strcpy(req.UserID, env.get("CTP_Account"));
+    strcpy(req.AuthCode, env.get("AuthCode"));
+    strcpy(req.AppID, env.get("APPID"));
     pUserApi->ReqAuthenticate(&req,++iRequestID);
 
 };
@@ -88,7 +88,7 @@ void CTraderSpi::OnFrontDisconnected(int nReason)
     }
     qDebug("</OnFrontDisconnected>\n");
     
-    // ·¢ËÍÍøÂç¶Ï¿ª×´Ì¬ÐÅºÅ
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½×´Ì¬ï¿½Åºï¿½
     Q_EMIT networkStatusChanged(false);
 }
 
@@ -124,8 +124,8 @@ void CTraderSpi::ReqQryInvestorPosition()
 {
     CThostFtdcQryInvestorPositionField req ;
     memset(&req, 0, sizeof(req));
-    strcpy(req.BrokerID,"9999");
-    strcpy(req.InvestorID,"094287");
+    strcpy(req.BrokerID,env.get("BrokerID"));
+    strcpy(req.InvestorID,env.get("CTP_Account"));
     strcpy(req.InstrumentID,INSTRUMENT_ID);
     pUserApi->ReqQryInvestorPosition(&req,++iRequestID);
 }
@@ -190,7 +190,7 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 void CTraderSpi::ReqOrderAction(QString brokerid,QString wth,QString jys)
 {
   const QString brokerTrim = brokerid.trimmed();
-  // CTP µÄ OrderSysID ¿ÉÄÜÊÇ×ó²à¿Õ¸ñ²¹Æë£¬³·µ¥Ê±±ØÐëÔ­ÑùÍ¸´«¡£
+  // CTP ï¿½ï¿½ OrderSysID ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¸ï¿½ï¿½ë£¬ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ï¿½
   const QString orderSysRaw = wth;
   const QString exchangeTrim = jys.trimmed();
   if (brokerTrim.isEmpty() || orderSysRaw.trimmed().isEmpty() || exchangeTrim.isEmpty()) {
@@ -206,10 +206,10 @@ void CTraderSpi::ReqOrderAction(QString brokerid,QString wth,QString jys)
 
   CThostFtdcInputOrderActionField req;
   memset(&req,0,sizeof (req));
-  // Ê¹ÓÃ¡°½»Ò×Ëù+±¨µ¥ÏµÍ³ºÅ¡±µÄ³·µ¥·½Ê½
+  // Ê¹ï¿½Ã¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½+ï¿½ï¿½ï¿½ï¿½ÏµÍ³ï¿½Å¡ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
   strncpy_s(req.BrokerID, sizeof(req.BrokerID), bid.constData(), _TRUNCATE);
-  strncpy_s(req.InvestorID, sizeof(req.InvestorID), "094287", _TRUNCATE);
-  strncpy_s(req.UserID, sizeof(req.UserID), "094287", _TRUNCATE);
+  strncpy_s(req.InvestorID, sizeof(req.InvestorID), env.get("CTP_Account"), _TRUNCATE);
+  strncpy_s(req.UserID, sizeof(req.UserID), env.get("CTP_Account"), _TRUNCATE);
   strncpy_s(req.OrderSysID, sizeof(req.OrderSysID), wtt.constData(), _TRUNCATE);
   strncpy_s(req.ExchangeID, sizeof(req.ExchangeID), jyy.constData(), _TRUNCATE);
   req.ActionFlag = THOST_FTDC_AF_Delete;
@@ -237,57 +237,57 @@ void CTraderSpi::ReqOrderInsert(QString dm,QString lx,int lots,double price)
     }
     CThostFtdcInputOrderField ord ;
     memset(&ord, 0, sizeof(ord));
-    strcpy_s(ord.BrokerID, "9999");
-    strcpy_s(ord.InvestorID, "094287");
-    // ÓÉ¹ñÌ¨°´ InstrumentID ×Ô¶¯Ê¶±ð½»Ò×Ëù£¬±ÜÃâÐ´ËÀ SHFE µ¼ÖÂ¿ç½»Ò×Ëù±¨µ¥Òì³£¡£
+    strcpy_s(ord.BrokerID, env.get("BrokerID"));
+    strcpy_s(ord.InvestorID, env.get("CTP_Account"));
+    // ï¿½É¹ï¿½Ì¨ï¿½ï¿½ InstrumentID ï¿½Ô¶ï¿½Ê¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð´ï¿½ï¿½ SHFE ï¿½ï¿½ï¿½Â¿ç½»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ì³£ï¿½ï¿½
     ord.ExchangeID[0] = '\0';
     strcpy_s(ord.InstrumentID,dm.toStdString().data() );
     sprintf(ORDER_REF,"%d",iRequestID);
     strcpy_s(ord.OrderRef,ORDER_REF );
 
-    ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;//ÏÞ¼Û
+    ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;//ï¿½Þ¼ï¿½
    if(lx =="kd"){
         ord.Direction = THOST_FTDC_D_Buy;//
         ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;//
     } 
-    else if(lx =="pd"){     //ÆÕÍ¨¶àÍ·Æ½²Ö
+    else if(lx =="pd"){     //ï¿½ï¿½Í¨ï¿½ï¿½Í·Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Buy;//
-        ord.CombOffsetFlag[0] = THOST_FTDC_OF_Close;//  ÕâÀïÓÐÎÊÌâ°¡£¬ Ö»ÄÜÆ½½ñ°¡ £¡£¡£¡£¡ 
+        ord.CombOffsetFlag[0] = THOST_FTDC_OF_Close;//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â°¡ï¿½ï¿½ Ö»ï¿½ï¿½Æ½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
     }
     else if(lx =="kk"){
         ord.Direction = THOST_FTDC_D_Sell;//
         ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;//
     }
-    else if(lx =="pk"){  //ÆÕÍ¨¿ÕÍ·Æ½²Ö
+    else if(lx =="pk"){  //ï¿½ï¿½Í¨ï¿½ï¿½Í·Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Sell;//
         ord.CombOffsetFlag[0] = THOST_FTDC_OF_Close;//
     }
 
-    else if (lx == "pdj") {     //¶àÍ·Æ½²ÖÆ½½ñ
+    else if (lx == "pdj") {     //ï¿½ï¿½Í·Æ½ï¿½ï¿½Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Buy;//
-        ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseToday;//  ÕâÀïÓÐÎÊÌâ°¡£¬ Ö»ÄÜÆ½½ñ°¡ £¡£¡£¡£¡ 
+        ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseToday;//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â°¡ï¿½ï¿½ Ö»ï¿½ï¿½Æ½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
     }
        
-    else if (lx == "pkj") {  //¿ÕÍ·Æ½²ÖÆ½½ñ
+    else if (lx == "pkj") {  //ï¿½ï¿½Í·Æ½ï¿½ï¿½Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Sell;//
         ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseToday;//
     }
        
-    else if (lx == "pdz") {     //¶àÍ·Æ½²ÖÆ½×ò
+    else if (lx == "pdz") {     //ï¿½ï¿½Í·Æ½ï¿½ï¿½Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Buy;//
-        ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseYesterday;//  ÕâÀïÓÐÎÊÌâ°¡£¬ Ö»ÄÜÆ½½ñ°¡ £¡£¡£¡£¡ 
+        ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseYesterday;//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â°¡ï¿½ï¿½ Ö»ï¿½ï¿½Æ½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
     }
 
-    else if (lx == "pkz") {  //¿ÕÍ·Æ½²ÖÆ½×ò
+    else if (lx == "pkz") {  //ï¿½ï¿½Í·Æ½ï¿½ï¿½Æ½ï¿½ï¿½
         ord.Direction = THOST_FTDC_D_Sell;//
         ord.CombOffsetFlag[0] = THOST_FTDC_OF_CloseYesterday;//
     }
        
-    ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;//Í¶»ú
+    ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;//Í¶ï¿½ï¿½
     ord.LimitPrice = price;
     ord.VolumeTotalOriginal = lots;
-    ord.TimeCondition = THOST_FTDC_TC_GFD;///µ±ÈÕÓÐÐ§
-    ord.VolumeCondition = THOST_FTDC_VC_AV;///ÈÎÒâÊýÁ¿
+    ord.TimeCondition = THOST_FTDC_TC_GFD;///ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§
+    ord.VolumeCondition = THOST_FTDC_VC_AV;///ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     ord.MinVolume = 1;
     ord.ContingentCondition = THOST_FTDC_CC_Immediately;
     ord.StopPrice = 0;
@@ -314,8 +314,8 @@ void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoFi
         Sleep(1000);
         CThostFtdcQryOrderField req;
         memset(&req, 0, sizeof(req));
-        strcpy(req.BrokerID, "9999");
-        strcpy(req.InvestorID, "094287");
+        strcpy(req.BrokerID, env.get("BrokerID"));
+        strcpy(req.InvestorID, env.get("CTP_Account"));
 
         pUserApi->ReqQryOrder(&req, ++iRequestID);
     }
@@ -327,16 +327,16 @@ void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoFi
         }
      QString ztwk;
         if (pOrder->OrderStatus == THOST_FTDC_OST_AllTraded) {
-            ztwk = QString::fromLocal8Bit("È«²¿³É½»");
+            ztwk = QString::fromLocal8Bit("È«ï¿½ï¿½ï¿½É½ï¿½");
         }
         else if (pOrder->OrderStatus == THOST_FTDC_OST_PartTradedQueueing || pOrder->OrderStatus == THOST_FTDC_OST_PartTradedNotQueueing) {
-            ztwk = QString::fromLocal8Bit("²¿·Ö³É½»");
+            ztwk = QString::fromLocal8Bit("ï¿½ï¿½ï¿½Ö³É½ï¿½");
         }
         else if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_NoTradeNotQueueing) {
-            ztwk = QString::fromLocal8Bit("Î´³É½»");
+            ztwk = QString::fromLocal8Bit("Î´ï¿½É½ï¿½");
         }
         else if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled) {
-            ztwk = QString::fromLocal8Bit("ÒÑ³·µ¥");
+            ztwk = QString::fromLocal8Bit("ï¿½Ñ³ï¿½ï¿½ï¿½");
         }
         else {
                 return;
@@ -351,7 +351,7 @@ void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoFi
 
         QString wthwk = pOrder->OrderSysID;
         QString jyswk = pOrder->ExchangeID;
-        //ÐÂ²¹
+        //ï¿½Â²ï¿½
         QString lotsRestwk = QString::number(pOrder->VolumeTotal);
         QString WTdatawk = wttimewk + "," + dmwk + "," + bswk + "," + kpwk + "," + lotswk + "," + pricewk + "," + ztwk + "," + wthwk + "," + jyswk + "," + lotsRestwk;
          emit sendDataWKFastRtn(WTdatawk);
@@ -395,8 +395,8 @@ void CTraderSpi::ReqQryTradingAccount()
 {
     CThostFtdcQryTradingAccountField req;
     memset(&req,0,sizeof(req));
-    strcpy(req.BrokerID,"9999");
-    strcpy(req.InvestorID,"094287");
+    strcpy(req.BrokerID,env.get("BrokerID"));
+    strcpy(req.InvestorID,env.get("CTP_Account"));
     pUserApi->ReqQryTradingAccount(&req,++iRequestID);
 };
 
@@ -463,8 +463,8 @@ void CTraderSpi::ReqSettlementInfoConfirm()
 {
     CThostFtdcSettlementInfoConfirmField req;
     memset(&req,0,sizeof(req));
-    strcpy(req.BrokerID,"9999");
-    strcpy(req.InvestorID,"094287");
+    strcpy(req.BrokerID,env.get("BrokerID"));
+    strcpy(req.InvestorID,env.get("CTP_Account"));
     pUserApi->ReqSettlementInfoConfirm(&req,++iRequestID);
 };
 
@@ -535,25 +535,25 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
     QString ztThost = pOrder->OrderStatus;
     QString zt ;
      if(pOrder->OrderStatus==THOST_FTDC_OST_AllTraded){
-        zt = QString::fromLocal8Bit("È«²¿³É½»");
+        zt = QString::fromLocal8Bit("È«ï¿½ï¿½ï¿½É½ï¿½");
     }
     else if(pOrder->OrderStatus==THOST_FTDC_OST_PartTradedQueueing ||pOrder->OrderStatus==THOST_FTDC_OST_PartTradedNotQueueing){
-        zt = QString::fromLocal8Bit("²¿·Ö³É½»");
+        zt = QString::fromLocal8Bit("ï¿½ï¿½ï¿½Ö³É½ï¿½");
     }
     else if(pOrder->OrderStatus==THOST_FTDC_OST_NoTradeQueueing ||pOrder->OrderStatus==THOST_FTDC_OST_NoTradeNotQueueing){
-        zt = QString::fromLocal8Bit("Î´³É½»");
+        zt = QString::fromLocal8Bit("Î´ï¿½É½ï¿½");
     }
     else if(pOrder->OrderStatus==THOST_FTDC_OST_Canceled){
-        zt = QString::fromLocal8Bit("ÒÑ³·µ¥");
+        zt = QString::fromLocal8Bit("ï¿½Ñ³ï¿½ï¿½ï¿½");
     }
     else {
         zt = QString::fromLocal8Bit("Î´Öª×´Ì¬:") + QString::number(pOrder->OrderStatus);
-        // ²»ÔÙ return£¬¼ÌÐø·¢ËÍÐÅºÅ
+        // ï¿½ï¿½ï¿½ï¿½ returnï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½
     }
 
     QString wttime = pOrder->InsertTime;
     QString dm = pOrder->InstrumentID;
-    QString bs = (QString)pOrder->Direction;  //bs ÊÇbuy and sell
+    QString bs = (QString)pOrder->Direction;  //bs ï¿½ï¿½buy and sell
     QString kp = (QString)pOrder->CombOffsetFlag;
     QString lots = QString::number(pOrder->VolumeTotalOriginal);
     QString price = QString::number(pOrder->LimitPrice);
@@ -641,7 +641,7 @@ CTraderSpi::HYstruct CTraderSpi::hy(QString dm)
 void CTraderSpi::OnRspOrderAction(CThostFtdcInputOrderActionField* pInputOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 
 {
-   // ÕâÊÇ³·µ¥ÇëÇóÓ¦´ð£¬Êµ¼ÊÎ¯ÍÐ×´Ì¬±ä»¯ÈÔÒÔ OnRtnOrder Îª×¼
+   // ï¿½ï¿½ï¿½Ç³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½Êµï¿½ï¿½Î¯ï¿½ï¿½×´Ì¬ï¿½ä»¯ï¿½ï¿½ï¿½ï¿½ OnRtnOrder Îª×¼
     QString actionResult = "OrderActionRsp OK";
     if (pRspInfo != nullptr && pRspInfo->ErrorID != 0) {
         actionResult = QString("OrderActionRsp ErrorID=%1, Msg=%2")

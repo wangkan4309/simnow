@@ -69,10 +69,10 @@
   </PropertyGroup>
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <QtModules>core;sql;network;gui;widgets;printsupport</QtModules>
-    <QtInstall>QT01</QtInstall>
+    <QtInstall>D:\Qt\Qt5.9.9\5.9.9\msvc2017_64</QtInstall>
   </PropertyGroup>
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <QtInstall>msvc2017_64</QtInstall>
+    <QtInstall>D:\Qt\Qt5.9.9\5.9.9\msvc2017_64</QtInstall>
     <QtModules>core;gui;widgets;network</QtModules>
   </PropertyGroup>
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.props')">
@@ -80,7 +80,7 @@
   </ImportGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>.;.\GeneratedFiles\$(ConfigurationName);.\GeneratedFiles;20210406_tradeapi64_se_windows;..\..\5.13.0\MSVC2017_64\include;..\..\5.13.0\MSVC2017_64\include\QtWidgets;..\..\5.13.0\MSVC2017_64\include\QtGui;..\..\5.13.0\MSVC2017_64\include\QtANGLE;..\..\5.13.0\MSVC2017_64\include\QtCore;release;\include;..\..\5.13.0\MSVC2017_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);.;.\GeneratedFiles\$(ConfigurationName);.\GeneratedFiles;20210406_tradeapi64_se_windows;..\..\5.13.0\MSVC2017_64\include;..\..\5.13.0\MSVC2017_64\include\QtWidgets;..\..\5.13.0\MSVC2017_64\include\QtGui;..\..\5.13.0\MSVC2017_64\include\QtANGLE;..\..\5.13.0\MSVC2017_64\include\QtCore;release;\include;..\..\5.13.0\MSVC2017_64\mkspecs\win32-msvc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>-Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 %(AdditionalOptions)</AdditionalOptions>
       <AssemblerListingLocation>release\</AssemblerListingLocation>
       <BrowseInformation>false</BrowseInformation>
@@ -136,7 +136,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>.;D:\QtProgram\5.9.9\msvc2017_64\lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);.;C:\Program Files\OpenSSL-Win64;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include\QtNetwork;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include\QtSql;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\lib;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include\QtGui;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include\QtCore;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\include\QtWidgets;D:\Qt\Qt5.9.9\5.9.9\msvc2017_64;D:\Qt\Qt5.9.9\5.9.9\winrt_armv7_msvc2017\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>-Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 %(AdditionalOptions)</AdditionalOptions>
       <AssemblerListingLocation>debug\</AssemblerListingLocation>
       <BrowseInformation>false</BrowseInformation>
@@ -157,7 +157,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>Qt5Cored.lib;Qt5Guid.lib;Qt5widgetsd.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>E:\qtProgram\5.9.9\msvc2017_64\lib;C:\Qt\Qt5.9.9\5.9.9\msvc2017_64\lib;D:\QtProgram1\5.9.9\msvc2017_64\lib;C:\openssl\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>D:\Qt\Qt5.9.9\5.9.9\msvc2017_64\lib;C:\openssl\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalOptions>"/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' publicKeyToken='6595b64144ccf1df' language='*' processorArchitecture='*'" %(AdditionalOptions)</AdditionalOptions>
       <DataExecutionPrevention>true</DataExecutionPrevention>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -225,10 +225,13 @@
     <QtMoc Include="qcustomplot.h" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\..\..\姹熷渤鍩洪噾Logo绛塡backgroundimage.jpg" />
+    <Image Include="..\..\..\..\..\婵湱鍠庡〒銈夊春濞差亜娅↙ogo缂佹稑銆€backgroundimage.jpg" />
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="QtClassWK.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="env.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

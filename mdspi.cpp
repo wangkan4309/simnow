@@ -5,6 +5,7 @@
 #include <fstream>
 #include <time.h>
 #include <windows.h>
+#include "env.h"
 
 using namespace std;
 
@@ -34,14 +35,14 @@ extern TThostFtdcInstrumentIDType INSTRUMENT_ID;
 
 
 double  NewPrice = 0;
-double  BuyPrice1 = 0;		//涔颁竴浠�?
-double  SellPrice1 = 0;		//鍗栦竴浠�?
-double  BuyVol1 = 0;		//涔颁竴閲�?
-double  SellVol1 = 0;		//鍗栦竴閲�?
-double  BuyVol10 = 0;		//涓婁竴娆′拱涓€閲�
-double  SellVol10 = 0;		//涓婁竴娆″崠涓€閲�
-double	TodayVolume = 0;	//鎴愪氦閲�?
-double	OpenInt = 0;		//鎸佷粨閲�?
+double  BuyPrice1 = 0;		//??��???????????
+double  SellPrice1 = 0;		//???????????????
+double  BuyVol1 = 0;		//??��?????�????
+double  SellVol1 = 0;		//?????????�????
+double  BuyVol10 = 0;		//?????????????�??????????�????
+double  SellVol10 = 0;		//?????????????�??????????�????
+double	TodayVolume = 0;	//?????????�????
+double	OpenInt = 0;		//????????��?????
 double  TickAPrice[4];
 
 char    LogFilePaths[80] = "";
@@ -65,8 +66,9 @@ void MdSpi::OnFrontConnected()
     TradeLogger::instance().logSystem("Market front connected.");
     CThostFtdcReqUserLoginField loginReq;
     memset(&loginReq, 0, sizeof(loginReq));
-    strcpy(loginReq.BrokerID, "9999");
-    strcpy(loginReq.UserID, "094287"); 
+    strcpy(loginReq.BrokerID, env.get("BrokerID"));
+    strcpy(loginReq.UserID, env.get("CTP_Account"));
+    strcpy(loginReq.Password, env.get("CTP_Password"));
     static int requestID = 0;
     int result = g_pMdUserApi->ReqUserLogin(&loginReq, ++requestID);
     if (!result) {
@@ -134,12 +136,12 @@ void MdSpi::OnRtnDepthMarketData(CThostFtdcDepthMarketDataField* pDepthMarketDat
     QString dt = QString::number(pDepthMarketData->LowerLimitPrice);
     QString TradingDate = pDepthMarketData->TradingDay;
 
-   //琛ュ厖浠婃棩寮€鐩樺姞鍜屾槰鏃ユ敹鐩樹环
+   //????????????????????????????????????????��??????????????????
     QString TodayOpen = QString::number(pDepthMarketData->OpenPrice);
     QString PreClose = QString::number(pDepthMarketData->PreClosePrice);
 
 
-    //鍙戦€�
+    //????????????
     QString HqTick = dm +","+ updatetime +","+lastprice +","+buyprice+","+buyvol +","+sellprice+","+sellvol +","+zf +","+vol+"," + TradingDate + "," + TodayOpen + "," + PreClose;
     emit sendData(HqTick);
     
